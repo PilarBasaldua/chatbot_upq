@@ -1,196 +1,353 @@
 from pathlib import Path
+from datetime import datetime
+from html import escape
 import re
 
 import joblib
 import streamlit as st
 
+
 st.set_page_config(
-    page_title="Asistente UPQ",
-    page_icon="🎓",
-    layout="centered"
+    page_title="UPQ · Asistente universitario",
+    page_icon="💬",
+    layout="centered",
+    initial_sidebar_state="collapsed"
 )
 
 BASE = Path(__file__).resolve().parent
+UMBRAL = 0.18
+DIFERENCIA_MINIMA = 0.03
 
 
 @st.cache_resource
 def cargar_archivos():
-    modelo = joblib.load(BASE / "modelo.pkl")
-    vectorizador = joblib.load(BASE / "vectorizador.pkl")
-    respuestas = joblib.load(BASE / "respuestas.pkl")
-    return modelo, vectorizador, respuestas
+    return (
+        joblib.load(BASE / "modelo.pkl"),
+        joblib.load(BASE / "vectorizador.pkl"),
+        joblib.load(BASE / "respuestas.pkl")
+    )
 
 
 modelo, vectorizador, respuestas = cargar_archivos()
 
-UMBRAL = 0.18
-DIFERENCIA_MINIMA = 0.03
-
 st.markdown("""
 <style>
-    .stApp {
-        background: #fff8fb;
-        color: #392d35;
+    /* Paleta aproximada 60 / 30 / 10 */
+    :root {
+        --crema: #F7F3EA;
+        --oliva: #DEE2D2;
+        --guinda: #702D43;
+        --tinta: #30382E;
+    }
+
+    .stApp,
+    [data-testid="stMain"],
+    [data-testid="stBottom"],
+    [data-testid="stBottom"] > div {
+        background: var(--crema);
+        color: var(--tinta);
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent;
     }
 
     .block-container {
-        max-width: 850px;
+        max-width: 920px;
         padding-top: 2rem;
-        padding-bottom: 3rem;
+        padding-bottom: 2rem;
     }
 
-    .encabezado {
-        background: linear-gradient(120deg, #f8dce8, #eee4fa);
-        padding: 30px;
-        border-radius: 24px;
-        margin-bottom: 18px;
-        border: 1px solid #eed5e1;
+    /* Encabezado */
+    .cabecera {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 24px 0;
+        border-bottom: 1px solid #D8D7CB;
+        margin-bottom: 16px;
     }
 
-    .etiqueta {
-        font-size: 12px;
+    .monograma {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 68px;
+        height: 68px;
+        border-radius: 20px;
+        background: var(--guinda);
+        color: #FFFFFF;
+        font-family: Georgia, serif;
+        font-size: 23px;
+        letter-spacing: 1px;
+    }
+
+    .sobretitulo {
+        font-size: 10px;
         font-weight: 700;
-        letter-spacing: 2px;
-        color: #82556c;
-        margin-bottom: 10px;
+        letter-spacing: 2.5px;
+        color: #626C56;
+        margin-bottom: 5px;
     }
 
-    .encabezado h1 {
-        font-size: 34px;
-        color: #472e40;
-        padding: 0;
-        margin: 0 0 10px;
-    }
-
-    .encabezado p {
-        color: #715a69;
-        font-size: 16px;
+    .cabecera h1 {
         margin: 0;
-        line-height: 1.6;
+        padding: 0;
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(25px, 4vw, 36px);
+        color: var(--tinta);
+        line-height: 1.2;
     }
 
-    .bienvenida {
+    .cabecera p {
+        margin: 7px 0 0;
+        color: #6B705F;
+        font-size: 14px;
+    }
+
+    /* Conversación */
+    .separador {
         text-align: center;
-        padding: 25px 12px 15px;
+        margin: 20px 0 26px;
+        color: #737968;
+        font-size: 11px;
+        letter-spacing: 1.5px;
     }
 
-    .bienvenida h3 {
-        color: #604657;
-        margin-bottom: 8px;
+    .fila-mensaje {
+        display: flex;
+        width: 100%;
+        margin-bottom: 18px;
     }
 
-    .bienvenida p {
-        color: #826e7b;
+    .fila-mensaje.usuario {
+        justify-content: flex-end;
     }
 
-    div[data-testid="stChatMessage"] {
-        background: #ffffff;
-        border: 1px solid #f0e1e8;
+    .fila-mensaje.asistente {
+        justify-content: flex-start;
+    }
+
+    .burbuja {
+        max-width: 78%;
+        padding: 15px 19px 10px;
+        box-shadow: 0 2px 5px rgba(48, 56, 46, 0.04);
+    }
+
+    .usuario .burbuja {
+        background: var(--guinda);
+        color: #FFFFFF;
+        border-radius: 20px 20px 5px 20px;
+    }
+
+    .asistente .burbuja {
+        background: var(--oliva);
+        color: var(--tinta);
+        border-radius: 20px 20px 20px 5px;
+    }
+
+    .autor {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 7px;
+        opacity: 0.8;
+    }
+
+    .contenido {
+        font-size: 15px;
+        line-height: 1.65;
+        overflow-wrap: anywhere;
+    }
+
+    .hora {
+        text-align: right;
+        font-size: 10px;
+        margin-top: 7px;
+        opacity: 0.75;
+    }
+
+    /* Entrada de mensajes */
+    [data-testid="stChatInput"] {
+        background: #FFFD F8;
+        background: #FFFDF8;
+        border: 1px solid #B8BEAA;
         border-radius: 18px;
-        margin-bottom: 14px;
-        padding: 18px;
     }
 
-    div[data-testid="stChatMessage"] p {
-        color: #392d35;
+    [data-testid="stChatInput"] textarea {
+        color: var(--tinta);
+        caret-color: var(--guinda);
     }
 
-    div[data-testid="stChatInput"] {
-        border-radius: 18px;
-        border: 1px solid #dfbacd;
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: #777C6B;
+    }
+
+    [data-testid="stChatInputSubmitButton"] {
+        color: var(--guinda);
+    }
+
+    /* Panel lateral */
+    [data-testid="stSidebar"] {
+        background: #E9EBDD;
+        border-right: 1px solid #D3D8C4;
+    }
+
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] li {
+        color: var(--tinta);
     }
 
     .stButton > button {
+        background: #FFFDF8;
+        color: var(--guinda);
+        border: 1px solid #C9CDBD;
         border-radius: 12px;
-        border: 1px solid #e8cddd;
-        background: #ffffff;
-        color: #75465f;
         min-height: 44px;
     }
 
     .stButton > button:hover {
-        border-color: #bd789b;
-        background: #fcecf4;
-        color: #75465f;
-    }
-
-    div[data-testid="stExpander"] {
-        background: #ffffff;
-        border: 1px solid #f0e1e8;
-        border-radius: 14px;
+        background: #F0E8E6;
+        color: var(--guinda);
+        border-color: var(--guinda);
     }
 
     .nota {
+        font-size: 11px;
         text-align: center;
-        color: #8c7784;
-        font-size: 12px;
-        margin-top: 18px;
+        color: #747967;
+        margin: 12px 0;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+        .block-container {
+            padding-top: 1rem;
+        }
+
+        .cabecera {
+            gap: 12px;
+        }
+
+        .monograma {
+            width: 54px;
+            height: 54px;
+            font-size: 19px;
+            border-radius: 16px;
+        }
+
+        .burbuja {
+            max-width: 90%;
+            padding: 13px 15px 9px;
+        }
     }
 </style>
 """, unsafe_allow_html=True)
 
+
+def mensaje_inicial():
+    return {
+        "role": "assistant",
+        "content": (
+            "Hola, soy tu asistente de información UPQ. "
+            "¿Qué te gustaría consultar hoy?"
+        ),
+        "hora": datetime.now().strftime("%H:%M")
+    }
+
+
 if "mensajes" not in st.session_state:
-    st.session_state.mensajes = []
+    st.session_state.mensajes = [mensaje_inicial()]
 
-st.markdown("""
-<div class="encabezado">
-    <div class="etiqueta">TU GUÍA UNIVERSITARIA</div>
-    <h1>🎓 Asistente UPQ</h1>
-    <p>Encuentra información para tu vida universitaria.<br>
-    Escribe tu pregunta y consulta los servicios incluidos.</p>
-</div>
-""", unsafe_allow_html=True)
 
-col_info, col_limpiar = st.columns([3, 1])
+with st.sidebar:
+    st.header("Tu guía UPQ")
+    st.caption("Consulta los temas incluidos en el asistente.")
 
-with col_info:
-    st.caption("Proyecto estudiantil · Información de la UPQ")
-
-with col_limpiar:
-    if st.button("↻ Nuevo chat", use_container_width=True):
-        st.session_state.mensajes = []
-        st.rerun()
-
-with st.expander("¿Sobre qué puedo preguntar?"):
+    st.subheader("Universidad")
     st.markdown("""
-- **Universidad:** ubicación y contacto de Orientación Educativa.
-- **Sistema Integral:** acceso, contraseña y datos personales.
-- **Servicios académicos:** calendario, kardex y cuotas.
-- **Trámites:** pre-registro, seguimiento de becas, proceso de
-  estadías y servicio social en Orientación Educativa.
+- Ubicación
+- Contacto de Orientación Educativa
     """)
 
-pregunta_ejemplo = None
-
-if not st.session_state.mensajes:
+    st.subheader("Sistema Integral")
     st.markdown("""
-    <div class="bienvenida">
-        <h3>Hola, ¿en qué puedo ayudarte?</h3>
-        <p>Escribe una consulta o elige una de estas preguntas.</p>
+- Acceso y recuperación de contraseña
+- Actualización de datos personales
+- Calendario escolar y kardex
+- Consulta de cuotas
+    """)
+
+    st.subheader("Trámites y servicios")
+    st.markdown("""
+- Pre-registro de admisión
+- Seguimiento de becas
+- Proceso de estadías
+- Servicio social en Orientación Educativa
+    """)
+
+    st.divider()
+
+    if st.button("Nueva conversación", use_container_width=True):
+        st.session_state.mensajes = [mensaje_inicial()]
+        st.rerun()
+
+    st.caption(
+        "Proyecto académico. Confirma fechas, costos y requisitos "
+        "vigentes con el área correspondiente."
+    )
+
+
+st.markdown("""
+<div class="cabecera">
+    <div class="monograma">UPQ</div>
+    <div>
+        <div class="sobretitulo">INFORMACIÓN UNIVERSITARIA</div>
+        <h1>Un espacio para tus dudas</h1>
+        <p>Consulta, descubre y continúa con tu día.</p>
     </div>
-    """, unsafe_allow_html=True)
+</div>
+<div class="nota">
+    Abre el panel lateral para consultar los temas disponibles
+    o iniciar una nueva conversación.
+</div>
+<div class="separador">CONVERSACIÓN ACTUAL</div>
+""", unsafe_allow_html=True)
 
-    ejemplos = [
-        ("📍 Ubicación", "¿Dónde está la UPQ?"),
-        ("🔑 Contraseña", "¿Cómo recupero mi contraseña?"),
-        ("📅 Calendario", "¿Dónde consulto el calendario escolar?")
-    ]
 
-    columnas = st.columns(3)
+def mostrar_mensaje(mensaje):
+    es_usuario = mensaje["role"] == "user"
+    clase = "usuario" if es_usuario else "asistente"
+    autor = "TÚ" if es_usuario else "ASISTENTE UPQ"
 
-    for columna, (titulo, consulta) in zip(columnas, ejemplos):
-        with columna:
-            if st.button(titulo, use_container_width=True):
-                pregunta_ejemplo = consulta
+    # Evita interpretar como HTML el texto de las preguntas.
+    contenido = escape(str(mensaje["content"])).replace("\n", "<br>")
+    hora = escape(mensaje.get("hora", ""))
+
+    st.markdown(
+        f"""
+        <div class="fila-mensaje {clase}">
+            <div class="burbuja">
+                <div class="autor">{autor}</div>
+                <div class="contenido">{contenido}</div>
+                <div class="hora">{hora}</div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
 
 for mensaje in st.session_state.mensajes:
-    avatar = "🌷" if mensaje["role"] == "user" else "🎓"
+    mostrar_mensaje(mensaje)
 
-    with st.chat_message(mensaje["role"], avatar=avatar):
-        st.write(mensaje["content"])
 
-pregunta_escrita = st.chat_input("¿Qué te gustaría saber de la UPQ?")
-pregunta = pregunta_escrita or pregunta_ejemplo
+pregunta = st.chat_input("Escribe tu mensaje…")
 
 if pregunta and pregunta.strip():
     texto = re.sub(r"\s+", " ", pregunta.lower()).strip()
@@ -203,7 +360,6 @@ if pregunta and pregunta.strip():
     confianza = float(probabilidades[posicion])
     segunda_confianza = float(probabilidades[orden[1]])
     diferencia = confianza - segunda_confianza
-
     intencion = modelo.classes_[posicion]
 
     if (
@@ -212,23 +368,26 @@ if pregunta and pregunta.strip():
         or diferencia < DIFERENCIA_MINIMA
     ):
         respuesta = (
-            "No logré identificar tu consulta con suficiente "
-            "confianza. Puedes escribirla de otra manera o "
-            "consultar los temas disponibles arriba."
+            "No logré identificar tu consulta con suficiente confianza. "
+            "¿Puedes escribirla de otra manera? En el panel lateral "
+            "encontrarás los temas que puedo responder."
         )
     else:
         respuesta = respuestas[intencion]
 
+    hora_actual = datetime.now().strftime("%H:%M")
+
     st.session_state.mensajes.extend([
-        {"role": "user", "content": pregunta},
-        {"role": "assistant", "content": respuesta}
+        {
+            "role": "user",
+            "content": pregunta,
+            "hora": hora_actual
+        },
+        {
+            "role": "assistant",
+            "content": respuesta,
+            "hora": hora_actual
+        }
     ])
 
     st.rerun()
-
-st.markdown("""
-<div class="nota">
-    Asistente creado como proyecto académico.
-    Confirma fechas, costos y requisitos vigentes con el área correspondiente.
-</div>
-""", unsafe_allow_html=True)

@@ -1,9 +1,9 @@
 ﻿pregunta,esperada,predicha,fallback,confianza,margen,respuesta
-"Hola, buen día",saludo,saludo,False,0.6958944499748748,0.6418502964406676,"¡Hola! Qué gusto saludarte. Puedo ayudarte con información de la UPQ, carreras, trámites y fechas documentadas. ¿Qué te gustaría consultar?"
-ubi porfa,ubicacion,ubicacion,False,0.6341638894874625,0.5866237970105929,"La Universidad Politécnica de Querétaro se encuentra en Carretera Estatal 420 s/n, El Marqués, Querétaro, C. P. 76240.
+"Hola, buen día",saludo,saludo,False,0.6593229991707745,0.5746545930007916,"¡Hola! Qué gusto saludarte. Puedo ayudarte con información de la UPQ, carreras, trámites y fechas documentadas. ¿Qué te gustaría consultar?"
+ubi porfa,ubicacion,ubicacion,False,0.537833460672188,0.4758825256238332,"La Universidad Politécnica de Querétaro se encuentra en Carretera Estatal 420 s/n, El Marqués, Querétaro, C. P. 76240.
 
 Te dejo el enlace de Google Maps para que puedas ver la ubicación exacta."
-Perdi mi cont5rasela del sistema,recuperar_contrasena,recuperar_contrasena,False,0.7108687251974709,0.6781518437886452,"No te preocupes, vamos paso a paso para recuperar tu acceso al Sistema Integral:
+Perdi mi cont5rasela del sistema,recuperar_contrasena,recuperar_contrasena,False,0.8104996140392782,0.7828999323272678,"No te preocupes, vamos paso a paso para recuperar tu acceso al Sistema Integral:
 
 1. Abre el acceso de alumnos.
 2. Busca la opción «¿Olvidaste tu contraseña?».
@@ -14,15 +14,8 @@ Perdi mi cont5rasela del sistema,recuperar_contrasena,recuperar_contrasena,False
 Si no recibes el mensaje o todavía no puedes entrar, escribe a servicios.estudiantiles@upq.edu.mx. Solicita la actualización de tu contraseña e incluye tu nombre completo y matrícula.
 
 No compartas tu contraseña en el correo ni en este chat."
-No puedo acceder a mi correo institucional,recuperar_contrasena,recuperar_contrasena,False,0.2940175580726333,0.1761268200235257,"No te preocupes. Para recuperar el acceso a tu correo institucional:
-
-1. Escribe a info.tic@upq.edu.mx desde una cuenta a la que sí tengas acceso.
-2. Solicita actualizar la contraseña de tu correo institucional.
-3. Incluye tu nombre completo y matrícula.
-4. Espera las indicaciones del área TIC.
-
-No envíes contraseñas."
-Quiero actualizar mi contraseña vencida,recuperar_contrasena,recuperar_contrasena,False,0.5191906825091018,0.4431809226386567,"Si conoces tu contraseña actual y necesitas actualizarla:
+No puedo acceder a mi correo institucional,recuperar_contrasena,recuperar_contrasena,True,0.2923827217171172,0.15163848416787057,No estoy segura de qué información necesitas. ¿Puedes decirme el trámite o tema de la UPQ que quieres consultar?
+Quiero actualizar mi contraseña vencida,recuperar_contrasena,recuperar_contrasena,False,0.476303863672449,0.3987641496959338,"Si conoces tu contraseña actual y necesitas actualizarla:
 
 1. Abre el formulario de actualización.
 2. Escribe tu usuario y contraseña actual.
@@ -30,7 +23,7 @@ Quiero actualizar mi contraseña vencida,recuperar_contrasena,recuperar_contrase
 4. Confírmala y envía el formulario.
 
 Si no recuerdas la contraseña actual, necesitas recuperar el acceso primero."
-¿Qué programas puedo estudiar en la UPQ?,carreras,carreras,False,0.5150116994963397,0.44101352531726756,"¡Claro! Para el ingreso de septiembre de 2026, la oferta incluyó estas carreras:
+¿Qué programas puedo estudiar en la UPQ?,carreras,carreras,False,0.5849993658059897,0.5183428441638724,"¡Claro! Para el ingreso de septiembre de 2026, la oferta incluyó estas carreras:
 
 1. Licenciatura en Comercio Internacional y Aduanas.
 2. Licenciatura en Administración.
@@ -41,11 +34,11 @@ Si no recuerdas la contraseña actual, necesitas recuperar el acceso primero."
 7. Ingeniería de Datos e Inteligencia Artificial.
 
 ¿Cuál te interesa? Dime su nombre y te comparto las modalidades y el TSU asociado para ese periodo."
-¿Dónde está el link oficial de la UPQ?,pagina_oficial,pagina_oficial,False,0.7008396846255405,0.6106294733458953,"¡Claro! Aquí tienes la página oficial de la UPQ y los accesos al Sistema Integral y a Admisiones.
+¿Dónde está el link oficial de la UPQ?,pagina_oficial,pagina_oficial,False,0.5020094877575468,0.3233919706195035,"¡Claro! Aquí tienes la página oficial de la UPQ y los accesos al Sistema Integral y a Admisiones.
 
 Puedes abrir el que necesites desde los enlaces de abajo."
-¿Qué día empieza la reinscripción de 2026?,calendario_escolar,calendario_escolar,True,0.19320481366535186,0.05482272247077366,No estoy segura de qué información necesitas. ¿Puedes decirme el trámite o tema de la UPQ que quieres consultar?
-¿Cuándo son las vacaciones de 2027?,calendario_escolar,calendario_escolar,False,0.6463097543456169,0.5662350625790405,Todavía no tengo las fechas oficiales de ese año. Puedo ayudarte con fechas de septiembre-diciembre de 2026 y titulación de octubre de 2026.
-¿Dónde compro una hamburguesa junto a la UPQ?,fuera_de_tema,ubicacion,True,0.16210888241623841,0.032344875039168414,No estoy segura de qué información necesitas. ¿Puedes decirme el trámite o tema de la UPQ que quieres consultar?
-¿Quién ganó el mundial?,fuera_de_tema,carreras,True,0.11809198511951347,0.015169807517482467,No estoy segura de qué información necesitas. ¿Puedes decirme el trámite o tema de la UPQ que quieres consultar?
-¿Cómo recupero mi contraseña de Instagram?,fuera_de_tema,recuperar_contrasena,True,0.7375686524099726,0.7078811126318768,No estoy segura de qué información necesitas. ¿Puedes decirme el trámite o tema de la UPQ que quieres consultar?
+¿Qué día empieza la reinscripción de 2026?,calendario_escolar,cuotas,True,0.14215857762427678,0.014132336247753619,No estoy segura de qué información necesitas. ¿Puedes decirme el trámite o tema de la UPQ que quieres consultar?
+¿Cuándo son las vacaciones de 2027?,calendario_escolar,calendario_escolar,True,0.6202495459135485,0.5492284076760656,No estoy segura de qué información necesitas. ¿Puedes decirme el trámite o tema de la UPQ que quieres consultar?
+¿Dónde compro una hamburguesa junto a la UPQ?,fuera_de_tema,ubicacion,True,0.18933883844802188,0.03448240655342605,No estoy segura de qué información necesitas. ¿Puedes decirme el trámite o tema de la UPQ que quieres consultar?
+¿Quién ganó el mundial?,fuera_de_tema,seguimiento_beca,True,0.11147049597301996,0.007605340593931281,No estoy segura de qué información necesitas. ¿Puedes decirme el trámite o tema de la UPQ que quieres consultar?
+¿Cómo recupero mi contraseña de Instagram?,fuera_de_tema,recuperar_contrasena,True,0.46766984419827645,0.39617113104684676,No estoy segura de qué información necesitas. ¿Puedes decirme el trámite o tema de la UPQ que quieres consultar?

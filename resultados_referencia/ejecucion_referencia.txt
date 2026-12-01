@@ -1,0 +1,116 @@
+Preguntas: 402 Categorías: 16
+intencion
+acceso_sistema                 20
+actualizar_datos               20
+calendario_escolar             36
+carreras                       41
+contacto_orientacion           20
+cuotas                         22
+fuera_de_tema                  40
+kardex                         20
+pagina_oficial                 20
+preregistro                    20
+proceso_estadias               20
+recuperar_contrasena           26
+saludo                         26
+seguimiento_beca               20
+servicio_social_orientacion    20
+ubicacion                      31
+Entrenamiento: 256 Validación: 65 Prueba: 81
+Características TF-IDF: 6230
+             Modelo  F1 validacion
+Regresión Logística       0.873247
+        Naive Bayes       0.833247
+Modelo seleccionado por validación: Regresión Logística
+
+Regresión Logística
+                             precision    recall  f1-score   support
+
+             acceso_sistema       0.50      0.75      0.60         4
+           actualizar_datos       0.67      0.50      0.57         4
+         calendario_escolar       0.88      1.00      0.93         7
+                   carreras       0.75      1.00      0.86         9
+       contacto_orientacion       1.00      0.75      0.86         4
+                     cuotas       1.00      0.80      0.89         5
+                     kardex       0.67      0.50      0.57         4
+             pagina_oficial       0.50      0.25      0.33         4
+                preregistro       1.00      0.75      0.86         4
+           proceso_estadias       1.00      1.00      1.00         4
+       recuperar_contrasena       1.00      0.80      0.89         5
+                     saludo       1.00      0.80      0.89         5
+           seguimiento_beca       1.00      1.00      1.00         4
+servicio_social_orientacion       1.00      1.00      1.00         4
+                  ubicacion       0.67      1.00      0.80         6
+
+                   accuracy                           0.82        73
+                  macro avg       0.84      0.79      0.80        73
+               weighted avg       0.84      0.82      0.82        73
+
+
+Naive Bayes
+                             precision    recall  f1-score   support
+
+             acceso_sistema       0.43      0.75      0.55         4
+           actualizar_datos       0.67      0.50      0.57         4
+         calendario_escolar       0.78      1.00      0.88         7
+                   carreras       0.90      1.00      0.95         9
+       contacto_orientacion       1.00      1.00      1.00         4
+                     cuotas       1.00      0.40      0.57         5
+                     kardex       0.67      0.50      0.57         4
+             pagina_oficial       0.50      0.25      0.33         4
+                preregistro       0.80      1.00      0.89         4
+           proceso_estadias       1.00      1.00      1.00         4
+       recuperar_contrasena       1.00      0.80      0.89         5
+                     saludo       1.00      0.80      0.89         5
+           seguimiento_beca       1.00      0.75      0.86         4
+servicio_social_orientacion       1.00      1.00      1.00         4
+                  ubicacion       0.67      1.00      0.80         6
+
+                   accuracy                           0.81        73
+                  macro avg       0.83      0.78      0.78        73
+               weighted avg       0.83      0.81      0.80        73
+
+             Modelo  Accuracy  Precision macro  Recall macro  F1 macro
+Regresión Logística  0.821918         0.841667      0.793333  0.803175
+        Naive Bayes  0.808219         0.827090      0.783333  0.782617
+
+Errores del modelo seleccionado:
+                                                            pregunta                 real         prediccion
+      ¿cuales son los pasos para actualizar mi perfil de estudiante?     actualizar_datos     acceso_sistema
+quiero estudiar en la politecnica, ¿como me registro como aspirante?          preregistro           carreras
+       ¿que hay que abrir en el sistema integral para ver el kardex?               kardex     acceso_sistema
+ ¿como ingreso al sistema escolar desde la pagina de la universidad?       acceso_sistema     pagina_oficial
+            ¿podria indicarme donde consultar mi progreso academico?               kardex calendario_escolar
+        ¿hay forma de volver a entrar si olvide mis datos de acceso? recuperar_contrasena   actualizar_datos
+                                               web de la universidad       pagina_oficial          ubicacion
+                              ¿donde consulto el catalogo de cuotas?               cuotas             kardex
+                                                            que onda               saludo           carreras
+        ¿cuales son las extensiones del departamento de orientacion? contacto_orientacion           carreras
+                                   mandame la liga de la universidad       pagina_oficial          ubicacion
+           quiero poner mi nuevo correo en mi perfil, ¿como le hago?     actualizar_datos     acceso_sistema
+                                                      link de la upq       pagina_oficial          ubicacion
+ umbral  margen  limite_alcance  aceptacion_correcta  aceptacion_incorrecta  rechazo_externo  criterio
+   0.12    0.03             0.6             0.827586               0.034483         0.916667  0.837644
+   0.15    0.03             0.6             0.827586               0.034483         0.916667  0.837644
+   0.25    0.02             0.6             0.741379               0.034483         1.000000  0.836207
+   0.25    0.03             0.6             0.741379               0.034483         1.000000  0.836207
+   0.25    0.04             0.6             0.741379               0.034483         1.000000  0.836207
+Configuración elegida: {'umbral': 0.12, 'margen': 0.03, 'limite_alcance': 0.6, 'modelo': 'Regresión Logística', 'metodo': 'Validación separada y ejemplos externos; no garantiza detección universal.'}
+Cobertura en consultas universitarias de prueba: 0.8904
+Rechazo de ejemplos externos de prueba: 0.5
+Exactitud entre respuestas universitarias aceptadas: 0.8462
+Preguntas válidas rechazadas: 8
+Entrenamiento terminado. Reinicia Streamlit para cargar esta versión.
+                                     pregunta             esperada             predicha  fallback  confianza   margen
+                               Hola, buen día               saludo               saludo     False   0.782486 0.756208
+                                    ubi porfa            ubicacion            ubicacion     False   0.428363 0.335659
+             Perdi mi cont5rasela del sistema recuperar_contrasena recuperar_contrasena     False   0.730926 0.695237
+   No puedo acceder a mi correo institucional recuperar_contrasena recuperar_contrasena     False   0.260159 0.176426
+      Quiero actualizar mi contraseña vencida recuperar_contrasena recuperar_contrasena     False   0.646919 0.597207
+     ¿Qué programas puedo estudiar en la UPQ?             carreras             carreras     False   0.541750 0.447597
+       ¿Dónde está el link oficial de la UPQ?       pagina_oficial       pagina_oficial     False   0.560885 0.411336
+   ¿Qué día empieza la reinscripción de 2026?   calendario_escolar               cuotas     False   0.154041 0.041577
+          ¿Cuándo son las vacaciones de 2027?   calendario_escolar   calendario_escolar      True   0.675134 0.605699
+¿Dónde compro una hamburguesa junto a la UPQ?        fuera_de_tema            ubicacion      True   0.368848 0.267065
+                      ¿Quién ganó el mundial?        fuera_de_tema   calendario_escolar      True   0.109648 0.003432
+   ¿Cómo recupero mi contraseña de Instagram?        fuera_de_tema recuperar_contrasena      True   0.630061 0.592166

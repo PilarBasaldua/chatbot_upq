@@ -1,0 +1,17 @@
+{
+  "python": "3.12.14",
+  "sklearn": "1.8.0",
+  "joblib": "1.5.3",
+  "archivos": {
+    "alcance.pkl": "280ebff35ca47c1660bbccee792c4ce0713763f9be4cd7f7813fbceb87fcc30a",
+    "modelo.pkl": "4023036523675a104054b5e61a970686a9d5abd72bc20e26d173df2066d1fcba",
+    "vectorizador.pkl": "f0daedca1e120a8b76a0f4a577709eb5d7f8c75d2cc2cc74337ce416ef3d9ff5",
+    "respuestas.pkl": "0d21ab05c1f1e81669aae4642c584677b1df4ba904cfcf5c3cc453d68d2da768",
+    "datos_upq.csv": "18e1bd25cde74aebbe9648a0dcb7083f09205434355e1f43c4f2f550215e9972",
+    "conocimiento.json": "ee47315d4f590c8aea140c74edb4585cd1972db90d7b0369b08e8a053e522654",
+    "eventos.json": "7e5af717f9ac1b97e71200be092f96c65c0f313b9637ea11d7206bac83f92ca2",
+    "config_chat.json": "6cb0e6234aadd3f8a261e01f1386f597925cc1cb4bcc5d1a12242bada744533c"
+  },
+  "modelo": "Regresión Logística",
+  "nota": "Los resultados dependen del corpus y partición; conservar la evaluación anterior."
+}

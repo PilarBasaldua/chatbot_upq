@@ -1,0 +1,13 @@
+﻿pregunta,real,prediccion
+¿cuales son los pasos para actualizar mi perfil de estudiante?,actualizar_datos,acceso_sistema
+"oye, ¿donde sale lo que cobran en la poli?",cuotas,seguimiento_beca
+¿que direccion le pongo al taxi para llegar a la uni?,ubicacion,acceso_sistema
+¿como ingreso al sistema escolar desde la pagina de la universidad?,acceso_sistema,pagina_oficial
+"oye, ¿como le hago para abrir el si de la poli?",acceso_sistema,pagina_oficial
+pasame el acceso de admisiones,pagina_oficial,acceso_sistema
+"antes de pagar, ¿donde checo el costo?",cuotas,proceso_estadias
+"quiero poner mi nuevo correo en mi perfil, ¿como le hago?",actualizar_datos,acceso_sistema
+¿donde esta el portal de alumnos?,pagina_oficial,acceso_sistema
+¿que documentos escolares puedo consultar?,documentos_escolares,seguimiento_beca
+"quiero saber como funcionan las estadias, ¿donde lo veo?",proceso_estadias,kardex
+¿que area entrega constancias y certificados?,documentos_escolares,carreras

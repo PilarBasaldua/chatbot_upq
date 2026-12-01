@@ -9,50 +9,15 @@ import unicodedata
 
 
 def normalizar(texto):
-    texto = unicodedata.normalize("NFKD", str(texto).lower())
-    texto = "".join(
-        letra for letra in texto
-        if not unicodedata.combining(letra)
-    )
+    texto=unicodedata.normalize('NFKD',str(texto).lower())
+    texto=''.join(c for c in texto if not unicodedata.combining(c))
+    equivalencias={'cont5rasela':'contrasena','contrasela':'contrasena','contrasea':'contrasena','ubi':'ubicacion','asigaron':'asignaron'}
+    # Mantener siglas como tokens: expandir TIID a muchos términos podía
+    # ocultar la intención real de una pregunta sobre una cuenta externa.
+    for anterior,nuevo in equivalencias.items():
+        texto=re.sub(r'\b'+re.escape(anterior)+r'\b',nuevo,texto)
+    return re.sub(r'\s+',' ',texto).strip()
 
-    equivalencias = {
-        "cont5rasela": "contrasena",
-        "contrasela": "contrasena",
-        "contrasea": "contrasena",
-        "ubi": "ubicacion",
-
-        # Tecnología e Innovación Digital
-        "tiid": "tecnologias de la informacion e innovacion digital",
-        "tiidi": "tecnologias de la informacion e innovacion digital",
-
-        # Nombres cortos y equivalencias configurables.
-        # Las siglas no se presentan como denominaciones oficiales.
-        "lcia": "comercio internacional y aduanas",
-        "comercio": "comercio internacional y aduanas",
-
-        "ladm": "administracion",
-        "admin": "administracion",
-
-        "im": "mecatronica",
-        "meca": "mecatronica",
-
-        "ita": "tecnologia automotriz",
-        "automotriz": "tecnologia automotriz",
-
-        "ima": "manufactura avanzada",
-        "manu": "manufactura avanzada",
-
-        "idia": "ingenieria de datos e inteligencia artificial",
-    }
-
-    for anterior, nuevo in equivalencias.items():
-        texto = re.sub(
-            rf"\b{re.escape(anterior)}\b",
-            nuevo,
-            texto
-        )
-
-    return re.sub(r"\s+", " ", texto).strip()
 
 
 def fecha_local():
@@ -91,61 +56,97 @@ def seleccionar_carrera(texto, carreras):
 
 def preparar_consulta(texto, contexto):
     tema = contexto.get("intencion")
+    corto = re.sub(r"[^\w\s]", "", texto).strip()
 
-    if any(
-        expresion in texto
-        for expresion in [
-            "cambiando de tema",
-            "otra cosa",
-            "ahora quiero"
-        ]
-    ):
+    if any(p in texto for p in [
+        "cambiando de tema", "otra cosa", "ahora quiero"
+    ]):
         return texto
 
-    if tema == "seguimiento_beca":
-        continuacion = any(
-            palabra in texto
-            for palabra in [
-                "aprobaron", "resultado", "porcentaje",
-                "solicitarla", "requisitos", "me la dieron",
-                "beneficiaron", "cuanto dan", "cuanto pagan",
-                "otorgaron", "area", "asignaron", "asignada",
-                "asignado", "asignacion",
-            ]
+    if any(p in texto for p in [
+        "contrasena", "correo", "instagram",
+        "facebook", "netflix", "tiktok", "spotify"
+    ]):
+        return texto
+
+    if tema == "titulacion":
+        continuacion = (
+            corto in ["licenciatura", "posgrado", "maestria"]
+            or re.match(
+                r"^(y |el tramite|los documentos|las fotos|cuanto)",
+                corto
+            )
         )
 
-        otro_tema = any(
-            palabra in texto
-            for palabra in [
-                "carrera", "modalidad", "contrasena",
-                "ubicacion", "kardex", "boleta"
-            ]
-        )
+        if continuacion and not any(
+            p in texto for p in ["beca", "taller", "carrera"]
+        ):
+            return "tramite de titulacion para obtener titulo " + texto
+
+    if tema == "seguimiento_beca":
+        continuacion = any(p in texto for p in [
+            "aprobaron", "resultado", "porcentaje",
+            "solicitarla", "requisitos", "me la dieron",
+            "beneficiaron", "cuanto dan", "cuanto pagan",
+            "otorgaron", "asignaron", "asignada",
+            "asignacion", "area", "departamento", "presentarme"
+        ])
+
+        otro_tema = any(p in texto for p in [
+            "carrera", "modalidad", "ubicacion",
+            "kardex", "boleta", "titulacion", "taller"
+        ])
 
         if continuacion and not otro_tema:
             return "seguimiento de beca " + texto
 
     if tema == "carreras":
+        continuacion = bool(re.match(
+            r"^(y |la modalidad|el horario|presencial|mixta)",
+            corto
+        ))
+
         if (
-            any(
-                palabra in texto
-                for palabra in [
-                    "modalidad", "presencial", "mixta",
-                    "sabatina", "horario", "tsu"
-                ]
-            )
-            and "beca" not in texto
+            continuacion
+            and any(p in texto for p in [
+                "modalidad", "presencial", "mixta",
+                "sabatina", "horario", "tsu"
+            ])
+            and not any(p in texto for p in [
+                "beca", "taller", "futbol", "voleibol",
+                "piano", "yoga", "fotografia"
+            ])
         ):
             return "informacion de carreras " + texto
 
+    if tema == "talleres":
+        continuacion = bool(re.match(
+            r"^(y |el horario|los horarios|donde|cuando"
+            r"|lunes|martes|miercoles|jueves|viernes)",
+            corto
+        ))
+
+        otro_tema = (
+            any(p in texto for p in [
+                "beca", "carrera", "titulacion", "kardex"
+            ])
+            or re.search(
+                r"\b(lcia|ladm|im|ita|ima|tiid|tiidi|idia)\b",
+                texto
+            )
+        )
+
+        if continuacion and not otro_tema:
+            return "talleres " + texto
+
     if tema == "calendario_escolar":
-        if re.match(
-            r"^[¿¡ ]*(y |la fecha|el plazo|cuando)",
-            texto
-        ):
+        if re.match(r"^(y |la fecha|el plazo|cuando)", corto):
             return "calendario escolar fechas " + texto
 
     return texto
+
+
+
 
 
 PERIODO_BECAS = (
@@ -208,167 +209,44 @@ BECAS = {
 }
 
 
-def responder_becas(texto, contexto):
-    seleccionadas = []
-    nuevo = {"intencion": "seguimiento_beca"}
-    pregunta_area = bool(re.search(
-        r"\b(area|asignacion|asignaron|asignada|asignado)\b",
-        texto
-    ))
-
-    es_proyecto = (
-        "proyecto" in texto
-        or (
-            contexto.get("intencion") == "seguimiento_beca"
-            and contexto.get("beca") == "proyecto"
-        )
-    )
-
-    if pregunta_area and es_proyecto:
-        nuevo["beca"] = "proyecto"
-
-        return (
-            "Para revisar qué área te asignaron "
-            "en tu beca por proyecto:\n\n"
-            "1. Entra al Sistema Integral con tu matrícula "
-            "y contraseña.\n"
-            "2. Consulta la información de tu beca por proyecto.\n"
-            "3. Revisa el área asignada y las indicaciones "
-            "que recibiste por correo.\n\n"
-            "Si el área no aparece, comunícate con "
-            "Servicios Estudiantiles para consultar "
-            "el seguimiento de tu asignación.\n\n"
-            "La instrucción de consultar el área en el sistema "
-            "corresponde al periodo septiembre-diciembre de 2026.",
-            nuevo
-        )
-
-    if any(
-        palabra in texto
-        for palabra in [
-            "excelencia", "buen promedio",
-            "buenas calificaciones", "alto promedio"
-        ]
-    ):
-        seleccionadas.append("excelencia")
-
-    if any(
-        palabra in texto
-        for palabra in [
-            "vulnerabilidad", "problemas economicos",
-            "dificultades economicas", "bajos recursos",
-            "no tengo dinero"
-        ]
-    ):
-        seleccionadas.append("vulnerabilidad")
-
-    if "proyecto" in texto:
-        seleccionadas.append("proyecto")
-
-    promedio = re.search(
-        r"promedio\s*(?:general\s*)?(?:de\s*|es\s*)?"
-        r"(10(?:[.,]0+)?|[0-9](?:[.,][0-9]+)?)\b",
-        texto
-    )
-
-    introduccion = ""
-
+def responder_becas(texto,contexto):
+    nuevo={'intencion':'seguimiento_beca'}
+    anterior=contexto.get('beca') if contexto.get('intencion')=='seguimiento_beca' else None
+    proyecto='proyecto' in texto or anterior=='proyecto'
+    area=bool(re.search(r'\b(area|asignacion|asignaron|asignada|asignado|departamento|presentarme|departamento|presentarme)\b',texto))
+    if proyecto and area:
+        nuevo['beca']='proyecto'
+        return ('Para revisar el área de tu beca por proyecto:\n\n1. Entra al Sistema Integral.\n2. Consulta la información de tu beca y el área asignada.\n3. Revisa las indicaciones recibidas por correo.\n\nSi no aparece, consulta a Servicios Estudiantiles. Esta indicación corresponde a septiembre-diciembre de 2026.',nuevo)
+    if any(p in texto for p in ['aprobaron','asignaron','resultado','porcentaje','me la dieron','beneficiaron','otorgaron']):
+        if anterior:nuevo['beca']=anterior
+        return ('Para revisar si te aprobaron la beca:\n\n1. Entra al Sistema Integral.\n2. Abre «Becas» y consulta tu solicitud.\n3. Revisa el estado y, para exenciones, el porcentaje asignado.\n\nTambién revisa tu correo. No tengo acceso a tu resultado personal.',nuevo)
+    excelencia=any(p in texto for p in ['excelencia','buen promedio','alto promedio','buenas calificaciones'])
+    economia=any(p in texto for p in ['vulnerabilidad','problemas economicos','dificultades economicas','bajos recursos','no tengo dinero'])
+    afirma=bool(re.search(r'\b(reprobe|he reprobado|tengo una materia reprobada|tengo materias reprobadas|una asignatura reprobada|asignaturas reprobadas|una asignatura reprobada|asignaturas reprobadas)\b',texto))
+    niega=bool(re.search(r'\b(no reprobe|no he reprobado|no tengo (?:ninguna |una )?materia reprobada|no tengo materias reprobadas|no tengo ninguna asignatura reprobada|no tengo asignaturas reprobadas)\b',texto))
+    if (excelencia or anterior=='excelencia') and afirma and not niega:
+        nuevo['beca']='excelencia'
+        return ('Para enero–abril de 2026 no cumplirías el requisito de excelencia de no tener materias reprobadas, aunque tu promedio sea suficiente.\n\nPuedes revisar otras opciones según tu situación. Confirma los requisitos de una convocatoria nueva.',nuevo)
+    if excelencia and economia:
+        return ('Puedes revisar dos opciones:\n\n• Excelencia: en enero–abril de 2026 pedía promedio mínimo de 9.5 y ninguna materia reprobada.\n• Vulnerabilidad: evaluaba la situación económica y podía requerir entrevista.\n\nEse proceso ya cerró. No garantiza una beca nueva y se establece una beca por cuatrimestre. ¿Cuál quieres conocer?',nuevo)
+    seleccionadas=[]
+    if excelencia:seleccionadas.append('excelencia')
+    if economia:seleccionadas.append('vulnerabilidad')
+    if 'proyecto' in texto:seleccionadas.append('proyecto')
+    promedio=re.search(r'promedio\s*(?:general\s*)?(?:de\s*|es\s*)?(10(?:[.,]0+)?|[0-9](?:[.,][0-9]+)?)\b',texto)
+    introduccion=''
     if promedio and not seleccionadas:
-        valor = float(promedio.group(1).replace(",", "."))
-
-        if valor >= 9.5:
-            seleccionadas = ["excelencia"]
-
-        elif valor >= 8:
-            seleccionadas = ["proyecto"]
-            introduccion = (
-                "Por tu promedio puedes revisar la beca por "
-                "proyecto, si puedes cumplir su dedicación "
-                "y los demás requisitos. Excelencia pedía "
-                "un mínimo de 9.5 para ese periodo.\n\n"
-            )
-
-        else:
-            seleccionadas = ["vulnerabilidad"]
-            introduccion = (
-                "Para ese periodo, excelencia pedía 9.5 "
-                "y proyecto un mínimo de 8.0. Si también "
-                "tienes dificultades económicas, puedes "
-                "revisar vulnerabilidad.\n\n"
-            )
-
+        valor=float(promedio.group(1).replace(',','.'))
+        if valor>=9.5:seleccionadas=['excelencia']
+        elif valor>=8:
+            seleccionadas=['proyecto'];introduccion='Puedes revisar la beca por proyecto si puedes cumplir su dedicación y los demás requisitos. Para ese periodo, excelencia pedía 9.5.\n\n'
+        else:introduccion='Para ese periodo, excelencia pedía 9.5 y proyecto 8.0. Si tienes dificultades económicas, puedes revisar vulnerabilidad.\n\n'
+    if not seleccionadas and anterior and any(p in texto for p in ['requisito','cuanto','consiste','caracteristica','solicitar']):seleccionadas=[anterior]
     if seleccionadas:
-        nuevo["beca"] = seleccionadas[0]
+        nuevo['beca']=seleccionadas[0]
+        return (introduccion+'\n\n'.join(BECAS[b] for b in dict.fromkeys(seleccionadas))+'\n\nCumplir requisitos no garantiza la asignación. '+PERIODO_BECAS,nuevo)
+    return (introduccion+'Puedes consultar excelencia académica, vulnerabilidad o beca por proyecto. ¿Cuál te interesa?',nuevo)
 
-    elif contexto.get("intencion") == "seguimiento_beca":
-        nuevo["beca"] = contexto.get("beca")
-
-    consulta_resultado = any(
-        palabra in texto
-        for palabra in [
-            "aprobaron", "resultado", "porcentaje",
-            "me la dieron", "beneficiaron", "otorgaron"
-        ]
-    )
-
-    if consulta_resultado:
-        return (
-            "Para revisar si te aprobaron la beca:\n\n"
-            "1. Entra al Sistema Integral.\n"
-            "2. Abre el apartado de Becas y consulta "
-            "el estado de tu solicitud.\n"
-            "3. Si es excelencia o vulnerabilidad, "
-            "revisa el porcentaje asignado.\n"
-            "4. Si es por proyecto, revisa el área asignada "
-            "y las indicaciones recibidas por correo.\n\n"
-            "Para enero–abril de 2026, los resultados se "
-            "enviaron por correo el 17 de diciembre de 2025. "
-            "El porcentaje de exención podía consultarse "
-            "desde el 5 de enero de 2026.\n\n"
-            "No tengo acceso a tu resultado personal.",
-            nuevo
-        )
-
-    pide_detalle = any(
-        palabra in texto
-        for palabra in [
-            "requisito", "cuanto", "consiste",
-            "caracteristica", "solicitar"
-        ]
-    )
-
-    if not seleccionadas and pide_detalle and nuevo.get("beca"):
-        seleccionadas = [nuevo["beca"]]
-
-    if seleccionadas:
-        respuesta = introduccion + "\n\n".join(
-            BECAS[nombre]
-            for nombre in dict.fromkeys(seleccionadas)
-        )
-
-        if len(seleccionadas) > 1:
-            respuesta += (
-                "\n\nPuedes revisar ambas opciones, pero "
-                "no significa que puedas recibirlas juntas: "
-                "se establece una beca por cuatrimestre."
-            )
-
-        respuesta += (
-            "\n\nCumplir los requisitos no garantiza "
-            "la asignación.\n\n" + PERIODO_BECAS
-        )
-
-        return respuesta, nuevo
-
-    return (
-        "Puedes consultar estas becas institucionales:\n\n"
-        "1. Exención de pago por excelencia académica.\n"
-        "2. Exención de pago por vulnerabilidad.\n"
-        "3. Beca por proyecto.\n\n"
-        "¿Cuál te interesa? Dime su nombre para explicarte "
-        "las características y requisitos disponibles.",
-        nuevo
-    )
 
 
 def fechas_documentadas(texto, eventos, hoy):
@@ -463,12 +341,8 @@ def responder(
     conocimiento = json.loads(
         (base / "conocimiento.json").read_text(encoding="utf-8")
     )
-    config = json.loads(
-        (base / "config_chat.json").read_text(encoding="utf-8")
-    )
-    eventos = json.loads(
-        (base / "eventos.json").read_text(encoding="utf-8")
-    )
+    config = conocimiento['configuracion']
+    eventos = conocimiento['eventos']
 
     texto = normalizar(pregunta)
     consulta = preparar_consulta(texto, contexto)
@@ -489,6 +363,8 @@ def responder(
             modelo_alcance.predict_proba(vector)[0, indice]
         )
 
+    pago_ambiguo = bool(re.search(r"\bpague\b", texto)) and "aparece" in texto and not any(p in texto for p in ["reinscripcion", "transporte", "titulacion", "constancia", "certificado", "recursamiento"])
+
     metadatos = {
         "intencion": categoria,
         "confianza": confianza,
@@ -498,6 +374,7 @@ def responder(
 
     if (
         not texto
+        or pago_ambiguo
         or vector.nnz == 0
         or categoria == "fuera_de_tema"
         or confianza < config["umbral"]
@@ -506,9 +383,7 @@ def responder(
     ):
         return {
             "content": (
-                "No estoy segura de qué información necesitas. "
-                "¿Puedes decirme el trámite o tema de la UPQ "
-                "que quieres consultar?"
+                ("¿Qué pagaste: reinscripción, transporte u otro trámite?" if "pague" in texto and "aparece" in texto else "No estoy segura de qué información necesitas. ¿Puedes decirme el trámite o tema de la UPQ que quieres consultar?")
             ),
             "enlaces": [],
             "fuente": None,
@@ -541,9 +416,9 @@ def responder(
             )
 
     elif categoria == "recuperar_contrasena":
-        if "correo" in texto and "institucional" in texto:
+        if "correo" in texto:
             respuesta = (
-                "No te preocupes. Para recuperar el acceso "
+                "Si te refieres a tu correo de la UPQ, para recuperar el acceso "
                 "a tu correo institucional:\n\n"
                 "1. Escribe a info.tic@upq.edu.mx desde "
                 "una cuenta a la que sí tengas acceso.\n"
@@ -679,6 +554,9 @@ def responder(
         enlaces = enlaces_fechas + enlaces
 
     elif categoria == "titulacion":
+        if any(int(a) > 2026 for a in re.findall(r"\b20\d{2}\b", texto)):
+            return {"content": "No, las fechas de octubre de 2026 no sirven para iniciar un trámite en otro año. Necesitas la convocatoria del periodo en que deseas titularte; todavía no tengo esa convocatoria.", "enlaces": enlaces, "fuente": fuente, "fallback": False, "contexto": {"intencion": "titulacion"}, **metadatos}
+
         nivel = None
 
         if any(
@@ -712,6 +590,9 @@ def responder(
                 "al proceso del 12 al 30 de octubre de 2026, "
                 "que ya terminó."
             )
+
+    elif categoria == "talleres":
+        respuesta, nuevo = responder_talleres(texto, contexto, conocimiento)
 
     elif categoria == "documentos_escolares":
         if "boleta" in texto and "historial" in texto:
@@ -770,6 +651,89 @@ def responder(
     ):
         respuesta = "¡Hola! " + respuesta
 
+    nuevo['consulta_ancla'] = contexto.get('consulta_ancla', texto) if contexto.get('intencion') == categoria else texto
+
+
+    # RESPUESTAS_ESPECIFICAS_V2
+    if categoria == "carreras" and nuevo.get("carrera"):
+        ficha = next(
+            carrera
+            for carrera in conocimiento["carreras"]
+            if carrera["id"] == nuevo["carrera"]
+        )
+
+        if "modalidad" in texto:
+            respuesta = (
+                ficha["nombre"]
+                + " ofrece "
+                + " y ".join(ficha["modalidades"])
+                + " para el ingreso de septiembre de 2026."
+            )
+
+            if "Mixta" in ficha["modalidades"]:
+                respuesta += (
+                    "\n\nLa mixta contempla clases "
+                    "presenciales los sábados y actividades "
+                    "en plataforma durante la semana."
+                )
+
+    if (
+        categoria == "titulacion"
+        and nuevo.get("nivel_titulacion")
+        and any(p in texto for p in ["foto", "fotografia"])
+    ):
+        nivel = nuevo["nivel_titulacion"]
+
+        if nivel == "licenciatura":
+            respuesta = (
+                "Para licenciatura, en octubre de 2026 "
+                "se solicitaron:\n\n"
+                "• Seis fotografías tamaño infantil.\n"
+                "• Cuatro tamaño título ovalada de 6 × 9 cm.\n"
+                "• Blanco y negro y papel mate autoadherible.\n\n"
+                "Revisa también las especificaciones "
+                "de presentación antes de tomarlas."
+            )
+        else:
+            respuesta = (
+                "Para posgrado, en octubre de 2026 "
+                "se solicitaron:\n\n"
+                "• Dos fotografías tamaño infantil.\n"
+                "• Cuatro tamaño título ovalada de 6 × 9 cm.\n"
+                "• Blanco y negro y papel mate autoadherible.\n\n"
+                "Revisa también las especificaciones "
+                "de presentación antes de tomarlas."
+            )
+
+    if (
+        categoria == "talleres"
+        and nuevo.get("taller")
+        and "donde" in texto
+        and not any(p in texto for p in ["horario", "cuando"])
+    ):
+        nombre = nuevo["taller"]
+        sesiones = conocimiento["talleres"][nombre]["sesiones"]
+
+        dias = [
+            dia for dia in [
+                "lunes", "martes", "miercoles", "jueves", "viernes"
+            ]
+            if re.search(r"\b" + dia + r"\b", texto)
+        ]
+
+        lugares = list(dict.fromkeys(
+            sesion["lugar"]
+            for sesion in sesiones
+            if not dias or normalizar(sesion["dia"]) in dias
+        ))
+
+        if lugares:
+            respuesta = (
+                nombre + " se imparte en:\n\n"
+                + "\n".join("• " + lugar for lugar in lugares)
+                + "\n\nPeriodo: septiembre-diciembre de 2026."
+            )
+
     return {
         "content": respuesta,
         "enlaces": enlaces,
@@ -798,3 +762,23 @@ def html_enlaces(enlaces):
         )
 
     return "<br>".join(salida)
+
+def responder_talleres(texto,contexto,conocimiento):
+    catalogo=conocimiento['talleres'];nuevo={'intencion':'talleres'}
+    elegidos=[n for n,d in catalogo.items() if any(re.search(r'\b'+re.escape(normalizar(a))+r'\b',texto) for a in d['alias'])]
+    if not elegidos and contexto.get('intencion')=='talleres' and contexto.get('taller') in catalogo and any(p in texto for p in ['horario','cuando','donde','lugar','lunes','martes','miercoles','jueves','viernes','inscrib']):elegidos=[contexto['taller']]
+    if len(elegidos)>1:return ('Puedo mostrarte '+', '.join(elegidos)+'. ¿Cuál quieres consultar primero?',nuevo)
+    if elegidos:
+        nombre=elegidos[0];nuevo['taller']=nombre
+        if any(p in texto for p in ['inscrib','costo','precio','cupo']):return (f'Tengo los horarios de {nombre}, pero el PDF no incluye inscripción, costos ni cupos. Confirma esos datos con el área de talleres. ¿Quieres consultar sus horarios?',nuevo)
+        dias=[d for d in ['lunes','martes','miercoles','jueves','viernes'] if re.search(r'\b'+d+r'\b',texto)]
+        sesiones=[s for s in catalogo[nombre]['sesiones'] if not dias or normalizar(s['dia']) in dias]
+        if not sesiones:return (f'No aparece horario de {nombre} para ese día en septiembre-diciembre de 2026. ¿Quieres consultar otro día?',nuevo)
+        grupos={}
+        for s in sesiones:grupos.setdefault((s['dia'],s['lugar']),[]).append(s['inicio']+'–'+s['fin'])
+        lineas=[f'{nombre} · Septiembre-diciembre de 2026']+[f'• {dia}: '+', '.join(horas)+f'. {lugar}.' for (dia,lugar),horas in grupos.items()]
+        return ('\n\n'.join(lineas),nuevo)
+    if 'deport' in texto:nombres=[n for n,d in catalogo.items() if d['tipo']=='Deportivo']
+    elif 'cultural' in texto:nombres=[n for n,d in catalogo.items() if d['tipo']=='Cultural']
+    else:return ('Talleres de septiembre-diciembre de 2026:\n\n• Deportivos: ajedrez, basquetbol, futbol, voleibol, tochito y taekwondo.\n• Culturales: fotografía, dibujo, coro, piano, producción musical, batería, folclore, baile de salón, yoga y jazz.\n\n¿Cuál te interesa? Te digo horarios y lugar.',nuevo)
+    return ('Opciones de septiembre-diciembre de 2026: '+', '.join(nombres)+'.\n\n¿Cuál quieres consultar?',nuevo)

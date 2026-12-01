@@ -54,6 +54,39 @@ def seleccionar_carrera(texto, carreras):
     return None
 
 
+def corregir_consulta(texto):
+    """Variantes de escritura solo para inferencia; no cambia el vectorizador entrenado."""
+    equivalencias = {
+        "contrasña": "contrasena", "contrasna": "contrasena",
+        "contrasnia": "contrasena", "sii": "sistema integral",
+        "voley": "voleibol", "volei": "voleibol", "volley": "voleibol",
+        "juebes": "jueves", "dond": "donde", "beo": "veo",
+        "q": "que",
+    }
+    for anterior, nuevo in equivalencias.items():
+        texto = re.sub(r"\b" + re.escape(anterior) + r"\b", nuevo, texto)
+    return texto
+
+
+def consulta_fuera_de_servicio(texto):
+    """Reconoce el objeto solicitado antes de usar el tema previo."""
+    if re.search(r"\b(caballos?|equitacion|hipica|hipismo)\b", texto):
+        return "No tengo información sobre equitación o carreras de caballos. Puedo ayudarte con carreras, becas y servicios de la UPQ."
+    if (re.search(r"\b(titular|titulo|titulacion|emplacar)\b", texto)
+            and re.search(r"\b(mi|tu|un|el) (automovil|auto|carro|vehiculo|moto)\b", texto)):
+        return "Ese es un trámite vehicular. Aquí puedo orientarte sobre titulación académica de la UPQ."
+    if (re.search(r"\b(actualiz\w*|cambi\w*|modific\w*)\b", texto)
+            and re.search(r"\b(datos|informacion|domicilio)\b", texto)
+            and re.search(r"\b(tarjeta bancaria|tarjeta de credito|tarjeta de debito|cuenta bancaria|mi banco)\b", texto)):
+        return "Para modificar datos de tu tarjeta o cuenta bancaria, utiliza los canales oficiales de tu banco. La opción de datos personales del SII corresponde a tu registro universitario."
+    if (re.search(r"\b(instagram|facebook|netflix|tiktok|spotify|whatsapp)\b", texto)
+            and re.search(r"contrasena|recuper|cuenta|acceso|sesion", texto)):
+        return "La recuperación de esa cuenta se realiza con el servicio correspondiente. Aquí puedo ayudarte con accesos y trámites de la UPQ."
+    if re.search(r"\b(partidos?|torneos?|liga)\b", texto) and re.search(r"\b(calendario|fechas?|cuando|horarios?)\b", texto):
+        return "¿Te refieres a partidos de la UPQ o a otra liga? Tengo horarios de talleres deportivos, pero no un calendario de partidos."
+    return None
+
+
 def preparar_consulta(texto, contexto):
     tema = contexto.get("intencion")
     corto = re.sub(r"[^\w\s]", "", texto).strip()
@@ -344,7 +377,48 @@ def responder(
     config = conocimiento['configuracion']
     eventos = conocimiento['eventos']
 
-    texto = normalizar(pregunta)
+    texto = corregir_consulta(normalizar(pregunta))
+    fuera = consulta_fuera_de_servicio(texto)
+    if fuera:
+        return {
+            "content": fuera, "enlaces": [], "fuente": None,
+            "fallback": True, "contexto": {}, "intencion": "fuera_de_tema",
+            "confianza": None, "margen": None, "alcance": None,
+        }
+
+    # Dar prioridad a un servicio explícito evita que el contexto lo sustituya.
+    ruta_prioritaria = None
+    problema_acceso = bool(re.search(
+        r"no (?:me )?(?:abre|funciona|puedo entrar|deja entrar)|"
+        r"olvide|perdi|recuper|contrasena|bloquead", texto))
+    problema_correo = bool(re.search(
+        r"(?:mi |el |al )correo(?: institucional| de la upq)? (?:no|esta bloquead)|"
+        r"(?:no puedo entrar|no abre|no funciona|recuperar|recupero) (?:a |al |mi |el )*correo|"
+        r"(?:clave|contrasena|acceso|cuenta) (?:de |del |para )+(?:mi |el )?correo|"
+        r"correo institucional.*(?:contrasena|acceso|no abre|no funciona)", texto))
+    if problema_correo and problema_acceso:
+        if re.search(r"gmail|hotmail|yahoo|outlook personal", texto):
+            return {
+                "content": "¿El problema es con tu correo institucional de la UPQ o con una cuenta personal?",
+                "enlaces": [], "fuente": None, "fallback": True,
+                "contexto": {}, "intencion": "aclaracion",
+                "confianza": None, "margen": None, "alcance": None,
+            }
+        ruta_prioritaria = "recuperar_contrasena"
+    elif ("contrasena" in texto and problema_acceso
+          and any(p in texto for p in ["sistema integral", "portal", "sistema", "upq"])):
+        ruta_prioritaria = "recuperar_contrasena"
+
+    talleres = conocimiento.get("talleres", {})
+    taller_explicito = any(
+        re.search(r"\b" + re.escape(normalizar(alias)) + r"\b", texto)
+        for taller in talleres.values() for alias in taller.get("alias", [])
+    )
+    if (taller_explicito
+            and re.search(r"cancha|horario|jueves|martes|lunes|miercoles|viernes|donde|cuando", texto)
+            and not any(p in texto for p in ["beca", "contrasena", "titulacion", "carrera"])):
+        ruta_prioritaria = "talleres"
+
     consulta = preparar_consulta(texto, contexto)
     vector = vectorizador.transform([consulta])
 
@@ -372,7 +446,12 @@ def responder(
         "alcance": alcance
     }
 
-    if (
+    if ruta_prioritaria:
+        categoria = ruta_prioritaria
+        metadatos["intencion"] = categoria
+        metadatos["ruta"] = "servicio_explicito"
+
+    if not ruta_prioritaria and (
         not texto
         or pago_ambiguo
         or vector.nnz == 0
@@ -416,7 +495,7 @@ def responder(
             )
 
     elif categoria == "recuperar_contrasena":
-        if "correo" in texto:
+        if problema_correo:
             respuesta = (
                 "Si te refieres a tu correo de la UPQ, para recuperar el acceso "
                 "a tu correo institucional:\n\n"
@@ -708,7 +787,7 @@ def responder(
     if (
         categoria == "talleres"
         and nuevo.get("taller")
-        and "donde" in texto
+        and any(p in texto for p in ["donde", "cancha", "lugar"])
         and not any(p in texto for p in ["horario", "cuando"])
     ):
         nombre = nuevo["taller"]

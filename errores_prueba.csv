@@ -1,13 +1,16 @@
 ﻿pregunta,real,prediccion
-¿cuales son los pasos para actualizar mi perfil de estudiante?,actualizar_datos,acceso_sistema
-"oye, ¿donde sale lo que cobran en la poli?",cuotas,seguimiento_beca
-¿que direccion le pongo al taxi para llegar a la uni?,ubicacion,acceso_sistema
+buen dia,saludo,seguimiento_beca
+¿cuales son las extensiones del departamento de orientacion?,contacto_orientacion,seguimiento_beca
+¿donde puedo revisar las materias que llevo aprobadas?,kardex,seguimiento_beca
+¿cuales son los pasos para actualizar mi perfil de estudiante?,actualizar_datos,carreras
+mi tramite es de licenciatura,titulacion,carreras
+¿que materias me faltan y donde las puedo revisar?,kardex,seguimiento_beca
+hey,saludo,seguimiento_beca
+¿donde veo mi boleta?,documentos_escolares,seguimiento_beca
+"oye, ¿como le hago para abrir el si de la poli?",acceso_sistema,ubicacion
+¿necesito aprobar el examen de grado?,titulacion,seguimiento_beca
+¿donde esta el portal de alumnos?,pagina_oficial,ubicacion
 ¿como ingreso al sistema escolar desde la pagina de la universidad?,acceso_sistema,pagina_oficial
-"oye, ¿como le hago para abrir el si de la poli?",acceso_sistema,pagina_oficial
-pasame el acceso de admisiones,pagina_oficial,acceso_sistema
-"antes de pagar, ¿donde checo el costo?",cuotas,proceso_estadias
 "quiero poner mi nuevo correo en mi perfil, ¿como le hago?",actualizar_datos,acceso_sistema
-¿donde esta el portal de alumnos?,pagina_oficial,acceso_sistema
-¿que documentos escolares puedo consultar?,documentos_escolares,seguimiento_beca
-"quiero saber como funcionan las estadias, ¿donde lo veo?",proceso_estadias,kardex
-¿que area entrega constancias y certificados?,documentos_escolares,carreras
+"quiero estudiar en la politecnica, ¿como me registro como aspirante?",preregistro,carreras
+¿cuando fue la titulacion de octubre de 2026?,calendario_escolar,titulacion

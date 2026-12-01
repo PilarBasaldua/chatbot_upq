@@ -20,9 +20,29 @@ def normalizar(texto):
         "contrasela": "contrasena",
         "contrasea": "contrasena",
         "ubi": "ubicacion",
+
+        # Tecnología e Innovación Digital
         "tiid": "tecnologias de la informacion e innovacion digital",
         "tiidi": "tecnologias de la informacion e innovacion digital",
+
+        # Nombres cortos y equivalencias configurables.
+        # Las siglas no se presentan como denominaciones oficiales.
+        "lcia": "comercio internacional y aduanas",
+        "comercio": "comercio internacional y aduanas",
+
+        "ladm": "administracion",
+        "admin": "administracion",
+
+        "im": "mecatronica",
         "meca": "mecatronica",
+
+        "ita": "tecnologia automotriz",
+        "automotriz": "tecnologia automotriz",
+
+        "ima": "manufactura avanzada",
+        "manu": "manufactura avanzada",
+
+        "idia": "ingenieria de datos e inteligencia artificial",
     }
 
     for anterior, nuevo in equivalencias.items():
@@ -89,7 +109,8 @@ def preparar_consulta(texto, contexto):
                 "aprobaron", "resultado", "porcentaje",
                 "solicitarla", "requisitos", "me la dieron",
                 "beneficiaron", "cuanto dan", "cuanto pagan",
-                "otorgaron"
+                "otorgaron", "area", "asignaron", "asignada",
+                "asignado", "asignacion",
             ]
         )
 
@@ -190,6 +211,37 @@ BECAS = {
 def responder_becas(texto, contexto):
     seleccionadas = []
     nuevo = {"intencion": "seguimiento_beca"}
+    pregunta_area = bool(re.search(
+        r"\b(area|asignacion|asignaron|asignada|asignado)\b",
+        texto
+    ))
+
+    es_proyecto = (
+        "proyecto" in texto
+        or (
+            contexto.get("intencion") == "seguimiento_beca"
+            and contexto.get("beca") == "proyecto"
+        )
+    )
+
+    if pregunta_area and es_proyecto:
+        nuevo["beca"] = "proyecto"
+
+        return (
+            "Para revisar qué área te asignaron "
+            "en tu beca por proyecto:\n\n"
+            "1. Entra al Sistema Integral con tu matrícula "
+            "y contraseña.\n"
+            "2. Consulta la información de tu beca por proyecto.\n"
+            "3. Revisa el área asignada y las indicaciones "
+            "que recibiste por correo.\n\n"
+            "Si el área no aparece, comunícate con "
+            "Servicios Estudiantiles para consultar "
+            "el seguimiento de tu asignación.\n\n"
+            "La instrucción de consultar el área en el sistema "
+            "corresponde al periodo septiembre-diciembre de 2026.",
+            nuevo
+        )
 
     if any(
         palabra in texto
@@ -625,6 +677,41 @@ def responder(
             hoy or fecha_local()
         )
         enlaces = enlaces_fechas + enlaces
+
+    elif categoria == "titulacion":
+        nivel = None
+
+        if any(
+            palabra in texto
+            for palabra in ["posgrado", "maestria", "doctorado"]
+        ):
+            nivel = "posgrado"
+
+        elif any(
+            palabra in texto
+            for palabra in [
+                "licenciatura", "ingenieria",
+                "profesional asociado"
+            ]
+        ):
+            nivel = "licenciatura"
+
+        elif contexto.get("intencion") == "titulacion":
+            nivel = contexto.get("nivel_titulacion")
+
+        if nivel:
+            nuevo["nivel_titulacion"] = nivel
+            respuesta = conocimiento["titulacion"][nivel]
+
+        else:
+            respuesta = (
+                "Te puedo explicar los requisitos, documentos, "
+                "costos y pasos de titulación.\n\n"
+                "¿Tu trámite es de licenciatura o de posgrado?\n\n"
+                "La información disponible corresponde "
+                "al proceso del 12 al 30 de octubre de 2026, "
+                "que ya terminó."
+            )
 
     elif categoria == "documentos_escolares":
         if "boleta" in texto and "historial" in texto:

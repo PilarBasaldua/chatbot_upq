@@ -3,14 +3,14 @@
   "sklearn": "1.9.1",
   "joblib": "1.6.0",
   "archivos": {
-    "alcance.pkl": "67a00bdc1403e435c513b6ed679c9210b80c5ef33c8fb2d0090fa40a0e533ac5",
-    "modelo.pkl": "5da53cea84d40a973ede0a41b8f8824f6ec829d1f2cdf34623827e5423fec8b5",
-    "vectorizador.pkl": "d5de0932b9d35ce47a6c030bc34c61e9c83dc366b8838d42a002e2a9e3b9b9fc",
-    "respuestas.pkl": "ec61a2dbeae6e8a505a4713a10c67ef93bcd673849ee688ca264aec5a701f845",
-    "datos_upq.csv": "78c54c52171149c432cb12fe4bcba2cbbab6e3c9112c6ea8dcad534b3d0e364a",
-    "conocimiento.json": "94f686e1ed09f0c5fa564fae7589925705d6f4c714393295dd64204e7ad25fb4",
+    "alcance.pkl": "994ea1abbee2abf0f529976e14e531a0b5f71a9985a8023410b30d9c3ce29468",
+    "modelo.pkl": "ccbaafefd54c7300db01d72a4627fe46095c595f277bd9931afa8bf272f1d187",
+    "vectorizador.pkl": "1e75ca7a8779b014d09b50e26508431be009100ffe63c724f3f5155ddc78ff99",
+    "respuestas.pkl": "cd2a80d1f0c8fa06a8346f6250530f608c639bb23a99cc84d7f243b24e67b723",
+    "datos_upq.csv": "b029368ee8a49ef5af91498831ab47d19e9e153770fa2ff908dd8672135b7a76",
+    "conocimiento.json": "27f4dac0659a461886b82dc9bb621e217fd43ef8887bc84f2ed7a47bb4b3892b",
     "eventos.json": "7e5af717f9ac1b97e71200be092f96c65c0f313b9637ea11d7206bac83f92ca2",
-    "config_chat.json": "3bb5991ef92c20d04fb80ddd43167d38f0304319d3e5ca364751989105db3514"
+    "config_chat.json": "bad30a9c0167fd63751a0cce10d90d416c130bdc4ff3df4834a26070554e8c99"
   },
   "modelo": "Regresión Logística",
   "nota": "Los resultados dependen del corpus y partición; conservar la evaluación anterior."

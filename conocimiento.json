@@ -17,7 +17,8 @@
     "pagina_oficial": "¡Claro! Aquí tienes la página oficial de la UPQ y los accesos al Sistema Integral y a Admisiones.\n\nPuedes abrir el que necesites desde los enlaces de abajo.",
     "carreras": "¡Claro! Para el ingreso de septiembre de 2026, la oferta incluyó estas carreras:\n\n1. Licenciatura en Comercio Internacional y Aduanas.\n2. Licenciatura en Administración.\n3. Ingeniería Mecatrónica.\n4. Ingeniería en Tecnología Automotriz.\n5. Ingeniería en Manufactura Avanzada.\n6. Ingeniería en Tecnologías de la Información e Innovación Digital.\n7. Ingeniería de Datos e Inteligencia Artificial.\n\n¿Cuál te interesa? Dime su nombre y te comparto las modalidades y el TSU asociado para ese periodo.",
     "fuera_de_tema": "Mi información está enfocada en los servicios y trámites de la UPQ. No tengo una respuesta documentada para ese tema. ¿Quieres consultar algo de la universidad?",
-    "documentos_escolares": "Puedo orientarte sobre boleta, historial académico, constancias y certificados. ¿Qué documento necesitas?"
+    "documentos_escolares": "Puedo orientarte sobre boleta, historial académico, constancias y certificados. ¿Qué documento necesitas?",
+    "titulacion": "Puedo ayudarte con los requisitos, documentos, costos y pasos de titulación de licenciatura o posgrado. ¿Qué nivel necesitas consultar?\n\nLa información disponible corresponde al proceso del 12 al 30 de octubre de 2026, que ya terminó."
   },
   "enlaces": {
     "ubicacion": [
@@ -143,6 +144,12 @@
         "texto": "Abrir Sistema Integral",
         "url": "https://sistemaintegral.upq.edu.mx/alumnos.php"
       }
+    ],
+    "titulacion": [
+      {
+        "texto": "Consultar al área de Titulación",
+        "url": "mailto:tramite.titulacion@upq.edu.mx"
+      }
     ]
   },
   "fuentes": {
@@ -213,6 +220,9 @@
     "documentos_escolares": {
       "documento": "Manual del Sistema Integral para alumnos: Desempeño escolar y solicitudes de servicios.",
       "url": "https://sistemaintegral.upq.edu.mx/uploads/documentos/T_alumnos.pdf"
+    },
+    "titulacion": {
+      "documento": "Convocatorias de titulación de licenciatura y posgrado, del 12 al 30 de octubre de 2026."
     }
   },
   "carreras": [
@@ -223,7 +233,8 @@
       "alias": [
         "comercio",
         "aduanas",
-        "comercio internacional"
+        "comercio internacional",
+        "lcia"
       ],
       "modalidades": [
         "Presencial",
@@ -238,7 +249,9 @@
       "tsu": "Gestión del Capital Humano",
       "alias": [
         "administracion",
-        "capital humano"
+        "capital humano",
+        "ladm",
+        "admin"
       ],
       "modalidades": [
         "Presencial",
@@ -253,7 +266,9 @@
       "tsu": "Automatización",
       "alias": [
         "mecatronica",
-        "automatizacion"
+        "automatizacion",
+        "im",
+        "meca"
       ],
       "modalidades": [
         "Presencial",
@@ -267,7 +282,8 @@
       "nombre": "Ingeniería en Tecnología Automotriz",
       "tsu": "Tecnología Automotriz",
       "alias": [
-        "automotriz"
+        "automotriz",
+        "ita"
       ],
       "modalidades": [
         "Presencial"
@@ -281,7 +297,9 @@
       "tsu": "Procesos de Fabricación",
       "alias": [
         "manufactura",
-        "fabricacion"
+        "fabricacion",
+        "ima",
+        "manu"
       ],
       "modalidades": [
         "Presencial",
@@ -317,7 +335,8 @@
       "alias": [
         "datos",
         "inteligencia artificial",
-        "ia"
+        "ia",
+        "idia"
       ],
       "modalidades": [
         "Presencial"
@@ -325,5 +344,9 @@
       "fuente": "documentos/admision_sd2026.pdf",
       "periodo": "Segundo proceso de admisión para septiembre de 2026"
     }
-  ]
+  ],
+  "titulacion": {
+    "licenciatura": "Para titulación de licenciatura, estos fueron los requisitos del proceso de octubre de 2026:\n\n1. Tener el 100 % de los créditos del programa.\n2. Concluir y liberar el servicio social.\n3. Contestar la Encuesta de Egresados en el SII de Egresados.\n\nPasos del trámite:\n1. Solicitar en el SII de Egresados las referencias de emisión del título y registro electrónico.\n2. Realizar los pagos.\n3. Enviar los documentos al formulario del trámite.\n4. Agendar la cita para fotografías en «Panel principal → Citas titulación».\n5. Tomar protesta en la ceremonia asignada.\n6. Esperar la notificación del registro del título electrónico.\n\nDocumentos para envío:\n• CURP 2026.\n• Comprobantes de pago.\n• Formato de confirmación y autorización de datos para el título electrónico, disponible en el SII de Egresados.\n\nFotografías para la cita:\n• Seis tamaño infantil.\n• Cuatro tamaño título ovalada de 6 × 9 cm.\n• Blanco y negro, papel mate autoadherible y presentación formal. Revisa las especificaciones completas antes de tomarlas.\n\nCostos de esa convocatoria:\n• Titulación: 25 UMA.\n• Registro ante la DGP: 4.61 UMA.\n\nLa cédula profesional es un trámite personal e independiente; se señalan CURP y e.firma como requisitos.\n\nEl periodo fue del 12 al 30 de octubre de 2026 y ya cerró. Confirma los requisitos de un proceso nuevo con tramite.titulacion@upq.edu.mx o al 442 101 9000, extensión 356.",
+    "posgrado": "Para titulación de posgrado, estos fueron los requisitos del proceso de octubre de 2026:\n\n1. Haber entregado todos los documentos solicitados en la inscripción.\n2. Haber aprobado el examen de grado.\n3. No tener adeudos.\n\nPasos del trámite:\n1. Solicitar en el Sistema Integral las referencias de emisión de título de posgrado y registro del título electrónico.\n2. Realizar los pagos.\n3. Enviar los documentos al formulario del trámite.\n4. Agendar la entrega de fotografías en tramite.titulacion@upq.edu.mx.\n5. Esperar la notificación del registro del título electrónico.\n\nDocumentos para envío:\n• Comprobantes de pago.\n• Acta de examen de grado.\n• CURP 2026.\n• Formato de confirmación y autorización de datos para el título electrónico.\n\nFotografías para la cita:\n• Dos tamaño infantil.\n• Cuatro tamaño título ovalada de 6 × 9 cm.\n• Blanco y negro, papel mate autoadherible y presentación formal. Revisa las especificaciones completas antes de tomarlas.\n\nCostos de esa convocatoria:\n• Titulación: 31.85 UMA.\n• Registro ante la DGP: 4.61 UMA.\n\nLa cédula profesional es un trámite personal e independiente; se señalan CURP y e.firma como requisitos.\n\nEl periodo fue del 12 al 30 de octubre de 2026 y ya cerró. Confirma los requisitos de un proceso nuevo con tramite.titulacion@upq.edu.mx o al 442 101 9000, extensión 356."
+  }
 }

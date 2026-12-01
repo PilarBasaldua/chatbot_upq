@@ -1,18 +1,14 @@
-# Entorno virtual
 .venv/
 venv/
-
-# Archivos temporales de Python y Jupyter
 __pycache__/
-*.pyc
+*.py[cod]
 .ipynb_checkpoints/
-
-# Configuración local y secretos
 .vscode/
 .env
 .streamlit/secrets.toml
-
-# Archivos temporales de Office y Windows
 ~$*
 Thumbs.db
 Desktop.ini
+*.tmp
+historial_chat.sqlite3
+historial_chat.sqlite3-*

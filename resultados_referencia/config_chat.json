@@ -1,7 +1,0 @@
-{
-  "umbral": 0.12,
-  "margen": 0.03,
-  "limite_alcance": 0.6,
-  "modelo": "Regresión Logística",
-  "metodo": "Validación separada y ejemplos externos; no garantiza detección universal."
-}

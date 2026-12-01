@@ -18,7 +18,8 @@
     "carreras": "¡Claro! Para el ingreso de septiembre de 2026, la oferta incluyó estas carreras:\n\n1. Licenciatura en Comercio Internacional y Aduanas.\n2. Licenciatura en Administración.\n3. Ingeniería Mecatrónica.\n4. Ingeniería en Tecnología Automotriz.\n5. Ingeniería en Manufactura Avanzada.\n6. Ingeniería en Tecnologías de la Información e Innovación Digital.\n7. Ingeniería de Datos e Inteligencia Artificial.\n\n¿Cuál te interesa? Dime su nombre y te comparto las modalidades y el TSU asociado para ese periodo.",
     "fuera_de_tema": "Mi información está enfocada en los servicios y trámites de la UPQ. No tengo una respuesta documentada para ese tema. ¿Quieres consultar algo de la universidad?",
     "documentos_escolares": "Puedo orientarte sobre boleta, historial académico, constancias y certificados. ¿Qué documento necesitas?",
-    "titulacion": "Puedo ayudarte con los requisitos, documentos, costos y pasos de titulación de licenciatura o posgrado. ¿Qué nivel necesitas consultar?\n\nLa información disponible corresponde al proceso del 12 al 30 de octubre de 2026, que ya terminó."
+    "titulacion": "Puedo ayudarte con los requisitos, documentos, costos y pasos de titulación de licenciatura o posgrado. ¿Qué nivel necesitas consultar?\n\nLa información disponible corresponde al proceso del 12 al 30 de octubre de 2026, que ya terminó.",
+    "talleres": "Hay talleres deportivos y culturales para septiembre-diciembre de 2026. ¿Quieres conocer las opciones o los horarios de uno en particular?"
   },
   "enlaces": {
     "ubicacion": [
@@ -150,6 +151,12 @@
         "texto": "Consultar al área de Titulación",
         "url": "mailto:tramite.titulacion@upq.edu.mx"
       }
+    ],
+    "talleres": [
+      {
+        "texto": "Horarios completos de talleres SD2026",
+        "archivo": "documentos/UPQ_TCC_SD2026.pdf"
+      }
     ]
   },
   "fuentes": {
@@ -223,6 +230,10 @@
     },
     "titulacion": {
       "documento": "Convocatorias de titulación de licenciatura y posgrado, del 12 al 30 de octubre de 2026."
+    },
+    "talleres": {
+      "documento": "UPQ_TCC_SD2026.pdf, página 1",
+      "periodo": "Septiembre-diciembre 2026"
     }
   },
   "carreras": [
@@ -348,5 +359,551 @@
   "titulacion": {
     "licenciatura": "Para titulación de licenciatura, estos fueron los requisitos del proceso de octubre de 2026:\n\n1. Tener el 100 % de los créditos del programa.\n2. Concluir y liberar el servicio social.\n3. Contestar la Encuesta de Egresados en el SII de Egresados.\n\nPasos del trámite:\n1. Solicitar en el SII de Egresados las referencias de emisión del título y registro electrónico.\n2. Realizar los pagos.\n3. Enviar los documentos al formulario del trámite.\n4. Agendar la cita para fotografías en «Panel principal → Citas titulación».\n5. Tomar protesta en la ceremonia asignada.\n6. Esperar la notificación del registro del título electrónico.\n\nDocumentos para envío:\n• CURP 2026.\n• Comprobantes de pago.\n• Formato de confirmación y autorización de datos para el título electrónico, disponible en el SII de Egresados.\n\nFotografías para la cita:\n• Seis tamaño infantil.\n• Cuatro tamaño título ovalada de 6 × 9 cm.\n• Blanco y negro, papel mate autoadherible y presentación formal. Revisa las especificaciones completas antes de tomarlas.\n\nCostos de esa convocatoria:\n• Titulación: 25 UMA.\n• Registro ante la DGP: 4.61 UMA.\n\nLa cédula profesional es un trámite personal e independiente; se señalan CURP y e.firma como requisitos.\n\nEl periodo fue del 12 al 30 de octubre de 2026 y ya cerró. Confirma los requisitos de un proceso nuevo con tramite.titulacion@upq.edu.mx o al 442 101 9000, extensión 356.",
     "posgrado": "Para titulación de posgrado, estos fueron los requisitos del proceso de octubre de 2026:\n\n1. Haber entregado todos los documentos solicitados en la inscripción.\n2. Haber aprobado el examen de grado.\n3. No tener adeudos.\n\nPasos del trámite:\n1. Solicitar en el Sistema Integral las referencias de emisión de título de posgrado y registro del título electrónico.\n2. Realizar los pagos.\n3. Enviar los documentos al formulario del trámite.\n4. Agendar la entrega de fotografías en tramite.titulacion@upq.edu.mx.\n5. Esperar la notificación del registro del título electrónico.\n\nDocumentos para envío:\n• Comprobantes de pago.\n• Acta de examen de grado.\n• CURP 2026.\n• Formato de confirmación y autorización de datos para el título electrónico.\n\nFotografías para la cita:\n• Dos tamaño infantil.\n• Cuatro tamaño título ovalada de 6 × 9 cm.\n• Blanco y negro, papel mate autoadherible y presentación formal. Revisa las especificaciones completas antes de tomarlas.\n\nCostos de esa convocatoria:\n• Titulación: 31.85 UMA.\n• Registro ante la DGP: 4.61 UMA.\n\nLa cédula profesional es un trámite personal e independiente; se señalan CURP y e.firma como requisitos.\n\nEl periodo fue del 12 al 30 de octubre de 2026 y ya cerró. Confirma los requisitos de un proceso nuevo con tramite.titulacion@upq.edu.mx o al 442 101 9000, extensión 356."
+  },
+  "configuracion": {
+    "umbral": 0.3,
+    "margen": 0.02,
+    "limite_alcance": 0.5,
+    "modelo": "Regresión Logística",
+    "metodo": "Calibración sólo con validación; rechazo no universal.",
+    "sklearn": "1.9.1"
+  },
+  "eventos": [
+    {
+      "evento": "Reinscripción ordinaria",
+      "inicio": "2026-08-10",
+      "fin": "2026-08-28",
+      "periodo": "Septiembre-diciembre 2026",
+      "alias": [
+        "reinscripcion",
+        "reinscripciones"
+      ],
+      "archivo": "documentos/reinscripcion_sd2026.pdf"
+    },
+    {
+      "evento": "Reinscripción extemporánea",
+      "inicio": "2026-09-01",
+      "fin": "2026-09-03",
+      "periodo": "Septiembre-diciembre 2026",
+      "alias": [
+        "extemporanea"
+      ],
+      "archivo": "documentos/reinscripcion_sd2026.pdf"
+    },
+    {
+      "evento": "Altas y bajas de materias",
+      "inicio": "2026-08-21",
+      "fin": "2026-09-11",
+      "periodo": "Septiembre-diciembre 2026",
+      "alias": [
+        "carga",
+        "altas",
+        "bajas",
+        "materias"
+      ],
+      "archivo": "documentos/reinscripcion_sd2026.pdf"
+    },
+    {
+      "evento": "Solicitud de recursamientos",
+      "inicio": "2026-08-21",
+      "fin": "2026-09-08",
+      "periodo": "Septiembre-diciembre 2026",
+      "alias": [
+        "recursamiento",
+        "recursamientos"
+      ],
+      "archivo": "documentos/reinscripcion_sd2026.pdf"
+    },
+    {
+      "evento": "Límite de pago de recursamientos",
+      "inicio": "2026-09-10",
+      "fin": "2026-09-10",
+      "periodo": "Septiembre-diciembre 2026",
+      "alias": [
+        "recursamiento",
+        "recursamientos",
+        "pago"
+      ],
+      "archivo": "documentos/reinscripcion_sd2026.pdf"
+    },
+    {
+      "evento": "Solicitud de transporte escolar",
+      "inicio": "2026-08-31",
+      "fin": "2026-09-04",
+      "periodo": "Septiembre-diciembre 2026",
+      "alias": [
+        "transporte",
+        "camion",
+        "autobus"
+      ],
+      "archivo": "documentos/transporte_sd2026.pdf"
+    },
+    {
+      "evento": "Inicio de clases del ingreso SD2026",
+      "inicio": "2026-09-07",
+      "fin": "2026-09-07",
+      "periodo": "Septiembre-diciembre 2026",
+      "alias": [
+        "clases",
+        "inicio",
+        "cuatrimestre"
+      ],
+      "archivo": "documentos/admision_sd2026.pdf"
+    },
+    {
+      "evento": "Convocatoria de titulación de licenciatura de octubre",
+      "inicio": "2026-10-12",
+      "fin": "2026-10-30",
+      "periodo": "Septiembre-diciembre 2026",
+      "alias": [
+        "titulacion",
+        "titulo"
+      ],
+      "archivo": "documentos/titulacion_octubre2026.pdf"
+    }
+  ],
+  "talleres": {
+    "Ajedrez": {
+      "tipo": "Deportivo",
+      "alias": [
+        "ajedrez"
+      ],
+      "sesiones": [
+        {
+          "dia": "Lunes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Anexos De Cafetería"
+        },
+        {
+          "dia": "Lunes",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Anexos De Cafetería"
+        },
+        {
+          "dia": "Miércoles",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Anexos De Cafetería"
+        },
+        {
+          "dia": "Viernes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Anexos De Cafetería"
+        }
+      ]
+    },
+    "Basquetbol": {
+      "tipo": "Deportivo",
+      "alias": [
+        "basquetbol",
+        "basquet",
+        "basket",
+        "baloncesto"
+      ],
+      "sesiones": [
+        {
+          "dia": "Lunes",
+          "inicio": "13:00",
+          "fin": "14:00",
+          "lugar": "Cancha 1 De Usos Múltiples"
+        },
+        {
+          "dia": "Lunes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Cancha 1 De Usos Múltiples"
+        },
+        {
+          "dia": "Lunes",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Cancha 1 De Usos Múltiples"
+        },
+        {
+          "dia": "Miércoles",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Cancha 2 De Usos Múltiples"
+        },
+        {
+          "dia": "Miércoles",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Cancha 2 De Usos Múltiples"
+        }
+      ]
+    },
+    "Futbol": {
+      "tipo": "Deportivo",
+      "alias": [
+        "futbol",
+        "fut",
+        "soccer"
+      ],
+      "sesiones": [
+        {
+          "dia": "Lunes",
+          "inicio": "13:00",
+          "fin": "14:00",
+          "lugar": "Cancha De Futbol Soccer"
+        },
+        {
+          "dia": "Lunes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Cancha De Futbol Soccer"
+        },
+        {
+          "dia": "Lunes",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Cancha De Futbol Soccer"
+        },
+        {
+          "dia": "Miércoles",
+          "inicio": "13:00",
+          "fin": "14:00",
+          "lugar": "Cancha De Futbol Soccer"
+        },
+        {
+          "dia": "Miércoles",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Cancha De Futbol Soccer"
+        },
+        {
+          "dia": "Miércoles",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Cancha De Futbol Soccer"
+        },
+        {
+          "dia": "Jueves",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Cancha De Futbol Soccer"
+        }
+      ]
+    },
+    "Voleibol": {
+      "tipo": "Deportivo",
+      "alias": [
+        "voleibol",
+        "voley",
+        "volley"
+      ],
+      "sesiones": [
+        {
+          "dia": "Martes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Cancha 1 De Usos Múltiples"
+        },
+        {
+          "dia": "Martes",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Cancha 1 De Usos Múltiples"
+        },
+        {
+          "dia": "Jueves",
+          "inicio": "13:00",
+          "fin": "14:00",
+          "lugar": "Cancha 2 De Usos Múltiples"
+        },
+        {
+          "dia": "Jueves",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Cancha 2 De Usos Múltiples"
+        },
+        {
+          "dia": "Jueves",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Cancha 2 De Usos Múltiples"
+        }
+      ]
+    },
+    "Tochito Flag": {
+      "tipo": "Deportivo",
+      "alias": [
+        "tochito flag",
+        "tochito",
+        "flag"
+      ],
+      "sesiones": [
+        {
+          "dia": "Martes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Cancha De Futbol Soccer"
+        },
+        {
+          "dia": "Viernes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Cancha De Futbol Soccer"
+        }
+      ]
+    },
+    "Taekwondo": {
+      "tipo": "Deportivo",
+      "alias": [
+        "taekwondo",
+        "tae kwon do"
+      ],
+      "sesiones": [
+        {
+          "dia": "Jueves",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Salón 2 De TCC"
+        },
+        {
+          "dia": "Jueves",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Salón 2 De TCC"
+        }
+      ]
+    },
+    "Fotografía": {
+      "tipo": "Cultural",
+      "alias": [
+        "fotografía",
+        "foto"
+      ],
+      "sesiones": [
+        {
+          "dia": "Lunes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Salón De Artes Visuales (Lt1)"
+        },
+        {
+          "dia": "Lunes",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Salón De Artes Visuales (Lt1)"
+        },
+        {
+          "dia": "Miércoles",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Salón De Artes Visuales (Lt1)"
+        },
+        {
+          "dia": "Jueves",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Salón De Artes Visuales (Lt1)"
+        },
+        {
+          "dia": "Jueves",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Salón De Artes Visuales (Lt1)"
+        }
+      ]
+    },
+    "Dibujo": {
+      "tipo": "Cultural",
+      "alias": [
+        "dibujo"
+      ],
+      "sesiones": [
+        {
+          "dia": "Martes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Salón De Artes Visuales (Lt1)"
+        },
+        {
+          "dia": "Martes",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Salón De Artes Visuales (Lt1)"
+        },
+        {
+          "dia": "Miércoles",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Salón De Artes Visuales (Lt1)"
+        },
+        {
+          "dia": "Viernes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Salón De Artes Visuales (Lt1)"
+        },
+        {
+          "dia": "Viernes",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Salón De Artes Visuales (Lt1)"
+        }
+      ]
+    },
+    "Coro": {
+      "tipo": "Cultural",
+      "alias": [
+        "coro",
+        "canto"
+      ],
+      "sesiones": [
+        {
+          "dia": "Lunes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Sala Isóptica Del Edificio C"
+        }
+      ]
+    },
+    "Piano": {
+      "tipo": "Cultural",
+      "alias": [
+        "piano"
+      ],
+      "sesiones": [
+        {
+          "dia": "Lunes",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Sala Isóptica Del Edificio C"
+        }
+      ]
+    },
+    "Producción Musical": {
+      "tipo": "Cultural",
+      "alias": [
+        "producción musical"
+      ],
+      "sesiones": [
+        {
+          "dia": "Martes",
+          "inicio": "13:00",
+          "fin": "14:00",
+          "lugar": "Sala Isóptica Del Edificio C"
+        }
+      ]
+    },
+    "Batería": {
+      "tipo": "Cultural",
+      "alias": [
+        "batería"
+      ],
+      "sesiones": [
+        {
+          "dia": "Miércoles",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Sala 3-D"
+        },
+        {
+          "dia": "Miércoles",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Sala 3-D"
+        }
+      ]
+    },
+    "Folclore": {
+      "tipo": "Cultural",
+      "alias": [
+        "folclore",
+        "folklore",
+        "folclor"
+      ],
+      "sesiones": [
+        {
+          "dia": "Martes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Salón 3 De Los TCC"
+        },
+        {
+          "dia": "Martes",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Salón 3 De Los TCC"
+        },
+        {
+          "dia": "Jueves",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Salón 3 De Los TCC"
+        }
+      ]
+    },
+    "Baile De Salón": {
+      "tipo": "Cultural",
+      "alias": [
+        "baile de salón"
+      ],
+      "sesiones": [
+        {
+          "dia": "Lunes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Salón 3 De Los TCC"
+        },
+        {
+          "dia": "Miércoles",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Salón 3 De Los TCC"
+        }
+      ]
+    },
+    "Yoga": {
+      "tipo": "Cultural",
+      "alias": [
+        "yoga"
+      ],
+      "sesiones": [
+        {
+          "dia": "Lunes",
+          "inicio": "13:00",
+          "fin": "14:00",
+          "lugar": "Salón 2 De Los TCC"
+        },
+        {
+          "dia": "Lunes",
+          "inicio": "15:00",
+          "fin": "16:00",
+          "lugar": "Salón 2 De Los TCC"
+        },
+        {
+          "dia": "Miércoles",
+          "inicio": "13:00",
+          "fin": "14:00",
+          "lugar": "Salón 2 De Los TCC"
+        }
+      ]
+    },
+    "Jazz": {
+      "tipo": "Cultural",
+      "alias": [
+        "jazz"
+      ],
+      "sesiones": [
+        {
+          "dia": "Martes",
+          "inicio": "13:00",
+          "fin": "14:00",
+          "lugar": "Salón 4 De Los TCC"
+        },
+        {
+          "dia": "Martes",
+          "inicio": "14:00",
+          "fin": "15:00",
+          "lugar": "Salón 4 De Los TCC"
+        }
+      ]
+    }
   }
 }

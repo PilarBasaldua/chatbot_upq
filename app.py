@@ -2,6 +2,10 @@ from pathlib import Path
 from datetime import datetime
 from html import escape
 import re
+import json
+import hashlib
+import sklearn
+from motor_chat import responder, html_enlaces
 
 import joblib
 import streamlit as st
@@ -15,20 +19,42 @@ st.set_page_config(
 )
 
 BASE = Path(__file__).resolve().parent
-UMBRAL = 0.18
-DIFERENCIA_MINIMA = 0.03
+# Los umbrales se generan en config_chat.json usando validación.
+# No se fijan ni se entrenan modelos dentro de la interfaz.
+
+
+def verificar_entrenamiento():
+    requeridos = ["modelo.pkl", "vectorizador.pkl", "respuestas.pkl", "alcance.pkl",
+                  "entrenamiento_manifest.json", "config_chat.json",
+                  "conocimiento.json", "eventos.json", "datos_upq.csv"]
+    if any(not (BASE / nombre).exists() for nombre in requeridos):
+        st.info("Primero ejecuta entrenamiento.ipynb completo o ejecuta entrenar.py en tu entorno virtual. Después reinicia el chat.")
+        st.stop()
+    manifiesto = json.loads((BASE / "entrenamiento_manifest.json").read_text(encoding="utf-8"))
+    if manifiesto["sklearn"] != sklearn.__version__:
+        st.error("El modelo se entrenó con otra versión de scikit-learn. Ejecuta el entrenamiento en este entorno antes de abrir el chat.")
+        st.stop()
+    for nombre, esperado in manifiesto["archivos"].items():
+        archivo = BASE / nombre
+        if not archivo.exists() or hashlib.sha256(archivo.read_bytes()).hexdigest() != esperado:
+            st.error("Los datos o los archivos entrenados cambiaron y no pertenecen a la misma versión. Ejecuta de nuevo el entrenamiento completo y reinicia el chat.")
+            st.stop()
+    return manifiesto
 
 
 @st.cache_resource
-def cargar_archivos():
+def cargar_archivos(firma):
     return (
         joblib.load(BASE / "modelo.pkl"),
         joblib.load(BASE / "vectorizador.pkl"),
-        joblib.load(BASE / "respuestas.pkl")
+        joblib.load(BASE / "respuestas.pkl"),
+        joblib.load(BASE / "alcance.pkl")
     )
 
 
-modelo, vectorizador, respuestas = cargar_archivos()
+manifiesto = verificar_entrenamiento()
+firma = json.dumps(manifiesto["archivos"], sort_keys=True)
+modelo, vectorizador, respuestas, modelo_alcance = cargar_archivos(firma)
 
 st.markdown("""
 <style>
@@ -169,9 +195,16 @@ st.markdown("""
         opacity: 0.75;
     }
 
+    .contenido a {
+        color: #702D43;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-weight: 600;
+    }
+    .usuario .contenido a { color: #FFFFFF; }
+    .enlaces-respuesta { margin-top: 14px; line-height: 2; }
     /* Entrada de mensajes */
     [data-testid="stChatInput"] {
-        background: #FFFD F8;
         background: #FFFDF8;
         border: 1px solid #B8BEAA;
         border-radius: 18px;
@@ -261,6 +294,9 @@ def mensaje_inicial():
     }
 
 
+if "contexto_upq" not in st.session_state:
+    st.session_state.contexto_upq = {}
+
 if "mensajes" not in st.session_state:
     st.session_state.mensajes = [mensaje_inicial()]
 
@@ -272,6 +308,8 @@ with st.sidebar:
     st.subheader("Universidad")
     st.markdown("""
 - Ubicación
+- Carreras y modalidades documentadas
+- Página oficial y accesos
 - Contacto de Orientación Educativa
     """)
 
@@ -279,7 +317,7 @@ with st.sidebar:
     st.markdown("""
 - Acceso y recuperación de contraseña
 - Actualización de datos personales
-- Calendario escolar y kardex
+- Fechas documentadas de 2026 y kardex
 - Consulta de cuotas
     """)
 
@@ -295,6 +333,7 @@ with st.sidebar:
 
     if st.button("Nueva conversación", use_container_width=True):
         st.session_state.mensajes = [mensaje_inicial()]
+        st.session_state.contexto_upq = {}
         st.rerun()
 
     st.caption(
@@ -320,13 +359,17 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-def mostrar_mensaje(mensaje):
+def mostrar_mensaje(mensaje, indice):
     es_usuario = mensaje["role"] == "user"
     clase = "usuario" if es_usuario else "asistente"
     autor = "TÚ" if es_usuario else "ASISTENTE UPQ"
 
     # Evita interpretar como HTML el texto de las preguntas.
     contenido = escape(str(mensaje["content"])).replace("\n", "<br>")
+    if not es_usuario:
+        enlaces_html = html_enlaces(mensaje.get("enlaces", []))
+        if enlaces_html:
+            contenido += '<div class="enlaces-respuesta">' + enlaces_html + '</div>'
     hora = escape(mensaje.get("hora", ""))
 
     st.markdown(
@@ -343,51 +386,41 @@ def mostrar_mensaje(mensaje):
     )
 
 
-for mensaje in st.session_state.mensajes:
-    mostrar_mensaje(mensaje)
+    if not es_usuario:
+        fuente = mensaje.get("fuente")
+        if fuente:
+            st.caption("Fuente: " + fuente.get("documento", "Documentos del proyecto"))
+        for j, enlace in enumerate(mensaje.get("enlaces", [])):
+            relativo = enlace.get("archivo")
+            if relativo:
+                archivo = (BASE / relativo).resolve()
+                carpeta = (BASE / "documentos").resolve()
+                if archivo.is_relative_to(carpeta) and archivo.is_file():
+                    st.download_button(
+                        enlace["texto"], data=archivo.read_bytes(),
+                        file_name=archivo.name, mime="application/pdf",
+                        key=f"documento_{indice}_{j}"
+                    )
 
+
+for indice, mensaje in enumerate(st.session_state.mensajes):
+    mostrar_mensaje(mensaje, indice)
 
 pregunta = st.chat_input("Escribe tu mensaje…")
 
 if pregunta and pregunta.strip():
-    texto = re.sub(r"\s+", " ", pregunta.lower()).strip()
-    vector = vectorizador.transform([texto])
-
-    probabilidades = modelo.predict_proba(vector)[0]
-    orden = probabilidades.argsort()[::-1]
-
-    posicion = orden[0]
-    confianza = float(probabilidades[posicion])
-    segunda_confianza = float(probabilidades[orden[1]])
-    diferencia = confianza - segunda_confianza
-    intencion = modelo.classes_[posicion]
-
-    if (
-        vector.nnz == 0
-        or confianza < UMBRAL
-        or diferencia < DIFERENCIA_MINIMA
-    ):
-        respuesta = (
-            "No logré identificar tu consulta con suficiente confianza. "
-            "¿Puedes escribirla de otra manera? En el panel lateral "
-            "encontrarás los temas que puedo responder."
-        )
-    else:
-        respuesta = respuestas[intencion]
-
+    resultado = responder(
+        pregunta, modelo, vectorizador, BASE,
+        contexto=st.session_state.contexto_upq, modelo_alcance=modelo_alcance
+    )
+    st.session_state.contexto_upq = resultado["contexto"]
     hora_actual = datetime.now().strftime("%H:%M")
-
     st.session_state.mensajes.extend([
+        {"role": "user", "content": pregunta, "hora": hora_actual},
         {
-            "role": "user",
-            "content": pregunta,
-            "hora": hora_actual
-        },
-        {
-            "role": "assistant",
-            "content": respuesta,
-            "hora": hora_actual
+            "role": "assistant", "content": resultado["content"],
+            "hora": hora_actual, "enlaces": resultado["enlaces"],
+            "fuente": resultado["fuente"]
         }
     ])
-
     st.rerun()

@@ -1,0 +1,403 @@
+﻿texto,intencion,conjunto
+¿en que seccion del sistema integral aparece lo de estadias?,proceso_estadias,entrenamiento
+¿que extension tiene orientacion educativa?,contacto_orientacion,entrenamiento
+¿en donde reviso cuando son las actividades escolares?,calendario_escolar,entrenamiento
+¿podria indicarme donde consultar los montos de las cuotas escolares?,cuotas,entrenamiento
+necesito la direccion completa de la universidad,ubicacion,entrenamiento
+nos vemos,saludo,entrenamiento
+¿donde viene la informacion de estancias y estadias?,proceso_estadias,entrenamiento
+¿que me piden para entrar de servicio social a orientacion?,servicio_social_orientacion,entrenamiento
+¿cual es la oferta educativa?,carreras,entrenamiento
+servicio social orientacion educativa,servicio_social_orientacion,entrenamiento
+"soy alumno nuevo, ¿como accedo al sistema de la uni?",acceso_sistema,entrenamiento
+¿como recupero mi contrasena?,recuperar_contrasena,entrenamiento
+¿donde aparecen las fechas importantes de la escuela?,calendario_escolar,entrenamiento
+¿cual es el telefono de orientacion educativa?,contacto_orientacion,entrenamiento
+"voy a visitar la universidad por primera vez, ¿a donde tengo que ir?",ubicacion,entrenamiento
+¿se puede consultar el kardex en linea?,kardex,entrenamiento
+"hay informacion mia que ya cambio, ¿como la edito y la guardo?",actualizar_datos,entrenamiento
+¿cuales son los tsu?,carreras,entrenamiento
+"oye, bloquee mi acceso porque no me se la contrasena",recuperar_contrasena,entrenamiento
+¿que restaurante me recomiendas en queretaro?,fuera_de_tema,entrenamiento
+quiero estudiar tecnologia automotriz,carreras,entrenamiento
+como saco mi folio para la upq,preregistro,entrenamiento
+necesito mi calendario del bachillerato,fuera_de_tema,entrenamiento
+¿cual es el procedimiento para restablecer mi contrasena escolar?,recuperar_contrasena,entrenamiento
+"oye, ¿donde sale si me aceptaron la beca?",seguimiento_beca,entrenamiento
+como me logueo en el sistema integral,acceso_sistema,entrenamiento
+¿que ingredientes lleva una lasana?,fuera_de_tema,entrenamiento
+¿donde pido que me restablezcan la contrasena?,recuperar_contrasena,entrenamiento
+¿con que usuario inicio sesion en la plataforma escolar?,acceso_sistema,entrenamiento
+¿donde encuentro la guia del proceso de estancias?,proceso_estadias,entrenamiento
+quiero informacion de las licenciaturas,carreras,entrenamiento
+quiero checar mi trayectoria academica,kardex,entrenamiento
+¿sabes el numero para localizar al area de orientacion de la poli?,contacto_orientacion,entrenamiento
+adios,saludo,entrenamiento
+¿cuando se solicita el recursamiento?,calendario_escolar,entrenamiento
+¿sobre que carretera esta la politecnica?,ubicacion,entrenamiento
+"hola, ¿que tal?",saludo,entrenamiento
+dame el link para alumnos,pagina_oficial,entrenamiento
+hasta luego,saludo,entrenamiento
+¿como inicio sesion en el sistema integral?,acceso_sistema,entrenamiento
+¿con el folio de admision ya quedo inscrito?,preregistro,entrenamiento
+¿hay algun lugar en linea con informacion sobre estadias?,proceso_estadias,entrenamiento
+¿hay algun numero para pedir informes en orientacion educativa?,contacto_orientacion,entrenamiento
+"hola, necesito ayuda",saludo,entrenamiento
+calendario de inscripcion de materias,calendario_escolar,entrenamiento
+direccion campus upq,ubicacion,entrenamiento
+¿cual es la direccion de la upq?,ubicacion,entrenamiento
+¿como se que asignaturas ya acredite?,kardex,entrenamiento
+dime el resultado de las elecciones,fuera_de_tema,entrenamiento
+ingenieria mecatronica,carreras,entrenamiento
+busco el calendario para organizar mi cuatrimestre,calendario_escolar,entrenamiento
+no puedo entrar a mi cuenta de amazon,fuera_de_tema,entrenamiento
+¿donde veo mi plan de estudios con mi avance?,kardex,entrenamiento
+"si necesito apoyo de orientacion educativa, ¿a que telefono me comunico?",contacto_orientacion,entrenamiento
+¿que hago si olvide mi contrasena?,recuperar_contrasena,entrenamiento
+¿como tramito mi folio para el proceso de admision?,preregistro,entrenamiento
+¿uso mi matricula para entrar al sistema integral?,acceso_sistema,entrenamiento
+¿como reviso las tarifas vigentes de la universidad?,cuotas,entrenamiento
+¿donde abro la web oficial?,pagina_oficial,entrenamiento
+¿con quien voy si no puedo recuperar mi contrasena?,recuperar_contrasena,entrenamiento
+perdi mi contrasena,recuperar_contrasena,entrenamiento
+quiero abrir el sitio de la upq,pagina_oficial,entrenamiento
+¿como reviso el resultado de mi beca?,seguimiento_beca,entrenamiento
+"hola, ¿como estas?",saludo,entrenamiento
+¿donde consulto el estatus de mi solicitud de beca?,seguimiento_beca,entrenamiento
+como contacto a orientacion,contacto_orientacion,entrenamiento
+hablame de manufactura avanzada,carreras,entrenamiento
+saludos,saludo,entrenamiento
+direccion upq,ubicacion,entrenamiento
+¿de que manera contacto al personal de orientacion educativa?,contacto_orientacion,entrenamiento
+¿donde me entero de cuando empiezan las actividades academicas?,calendario_escolar,entrenamiento
+"oye, ¿los de orientacion aceptan prestadores de servicio?",servicio_social_orientacion,entrenamiento
+¿en que parte de queretaro se encuentra la universidad?,ubicacion,entrenamiento
+"ocupo llamar a orientacion, ¿cual es el cel o telefono?",contacto_orientacion,entrenamiento
+¿cuales son los pasos para generar el folio de admision?,preregistro,entrenamiento
+"tengo dudas para orientacion educativa, ¿donde les llamo?",contacto_orientacion,entrenamiento
+¿que direccion le pongo al taxi para llegar a la uni?,ubicacion,entrenamiento
+¿puedo consultar en linea la respuesta a mi solicitud de beca?,seguimiento_beca,entrenamiento
+¿que ingenierias ofrecen de manera presencial?,carreras,entrenamiento
+¿hay una lista de precios de los tramites?,cuotas,entrenamiento
+¿que modalidad tiene licenciatura en administracion?,carreras,entrenamiento
+buenas,saludo,entrenamiento
+¿donde queda el aeropuerto de mexico?,fuera_de_tema,entrenamiento
+¿como puedo comunicarme por telefono con orientacion?,contacto_orientacion,entrenamiento
+gracias,saludo,entrenamiento
+"oye, ¿donde miro que fechas vienen en la uni?",calendario_escolar,entrenamiento
+¿como se cuanto me van a cobrar por un documento escolar?,cuotas,entrenamiento
+quiero una receta de pizza casera,fuera_de_tema,entrenamiento
+¿donde esta el acceso para alumnos?,acceso_sistema,entrenamiento
+¿donde pongo mi matricula y contrasena?,acceso_sistema,entrenamiento
+¿en que sitio puedo iniciar sesion como estudiante?,acceso_sistema,entrenamiento
+¿de que forma corrijo mi informacion registrada en la uni?,actualizar_datos,entrenamiento
+ingenieria en tecnologia automotriz,carreras,entrenamiento
+recuperar contrasena sistema integral,recuperar_contrasena,entrenamiento
+necesito conocer el importe de un tramite escolar,cuotas,entrenamiento
+¿como restablezco mi clave de facebook?,fuera_de_tema,entrenamiento
+"oye, ¿donde miro cuantas materias llevo?",kardex,entrenamiento
+¿me compartes el enlace oficial?,pagina_oficial,entrenamiento
+perdi el acceso a mi cuenta de instagram,fuera_de_tema,entrenamiento
+dame la pagina de la politecnica,pagina_oficial,entrenamiento
+¿el pre-registro en la poli se hace en linea?,preregistro,entrenamiento
+"cambie de numero de telefono, ¿donde lo actualizo?",actualizar_datos,entrenamiento
+holi,saludo,entrenamiento
+¿en que lugar se localiza el campus de la upq?,ubicacion,entrenamiento
+¿se pueden editar mis datos personales en linea?,actualizar_datos,entrenamiento
+¿que modalidad tiene ingenieria en tecnologia automotriz?,carreras,entrenamiento
+¿que fechas hay para dar de alta mi carga?,calendario_escolar,entrenamiento
+quiero saber de ingenieria de datos e inteligencia artificial,carreras,entrenamiento
+ubicasion,ubicacion,entrenamiento
+"quiero saber las fechas de las actividades academicas, ¿donde las veo?",calendario_escolar,entrenamiento
+¿en que parte veo los precios de los servicios escolares?,cuotas,entrenamiento
+"oye, ¿donde sale lo que cobran en la poli?",cuotas,entrenamiento
+¿en que seccion del sistema integral reviso mi beca?,seguimiento_beca,entrenamiento
+quiero saber si mi beca sigue en revision,seguimiento_beca,entrenamiento
+me interesa apoyar en orientacion educativa como servicio social,servicio_social_orientacion,entrenamiento
+¿cuando son las inscripciones de la uaq?,fuera_de_tema,entrenamiento
+"quiero entrar a mi perfil de alumno, ¿que hago?",acceso_sistema,entrenamiento
+¿donde me entero de como va el tramite de mi beca?,seguimiento_beca,entrenamiento
+¿como cocino arroz con pollo?,fuera_de_tema,entrenamiento
+donde checo mi kardex,kardex,entrenamiento
+la de datos,carreras,entrenamiento
+¿cual es el portal oficial de la upq?,pagina_oficial,entrenamiento
+donde veo si me dieron la beca,seguimiento_beca,entrenamiento
+¿donde esta la pizzeria mas cercana?,fuera_de_tema,entrenamiento
+pagina upq,pagina_oficial,entrenamiento
+¿que equipo gano el torneo de futbol?,fuera_de_tema,entrenamiento
+¿me podria indicar donde se consulta el procedimiento de estadias?,proceso_estadias,entrenamiento
+¿en que apartado edito mis datos personales?,actualizar_datos,entrenamiento
+¿que modalidad tiene ingenieria de datos e inteligencia artificial?,carreras,entrenamiento
+olvide mi contrasena,recuperar_contrasena,entrenamiento
+folio de admision donde se genera,preregistro,entrenamiento
+¿que materias me faltan y donde las puedo revisar?,kardex,entrenamiento
+¿donde esta el acceso de estancias y estadias?,proceso_estadias,entrenamiento
+¿donde venden comida china junto al campus?,fuera_de_tema,entrenamiento
+dime las ingenierias disponibles,carreras,entrenamiento
+¿como se si ya me aprobaron la beca?,seguimiento_beca,entrenamiento
+¿cual es el codigo postal de la upq?,ubicacion,entrenamiento
+"ya me tocan estadias, ¿donde reviso que hacer?",proceso_estadias,entrenamiento
+¿que tsu corresponde a ingenieria mecatronica?,carreras,entrenamiento
+quiero saber cuanto tengo que pagar por un tramite,cuotas,entrenamiento
+¿cuales son las cuotas del ano en curso y donde las miro?,cuotas,entrenamiento
+necesito verificar si mi beca fue autorizada,seguimiento_beca,entrenamiento
+¿con 45 materias ya puedo hacer servicio social en orientacion educativa?,servicio_social_orientacion,entrenamiento
+hola asistente,saludo,entrenamiento
+¿cuales son las modalidades de las carreras?,carreras,entrenamiento
+"me cambie de casa, ¿como modifico mi domicilio?",actualizar_datos,entrenamiento
+donde veo el calendario de la poli,calendario_escolar,entrenamiento
+¿que puedo estudiar en la universidad?,carreras,entrenamiento
+puedo hacer el servicio en orientacion?,servicio_social_orientacion,entrenamiento
+¿que carreras hay en la upq?,carreras,entrenamiento
+"oye, ¿como le hago para abrir el si de la poli?",acceso_sistema,entrenamiento
+ingenieria de datos e inteligencia artificial,carreras,entrenamiento
+pedi recuperar mi contrasena y no me llego el correo,recuperar_contrasena,entrenamiento
+¿donde esta la seccion de informacion personal?,actualizar_datos,entrenamiento
+me pasas donde esta el calendario porfa,calendario_escolar,entrenamiento
+¿cuando salen de vacaciones?,calendario_escolar,entrenamiento
+¿donde puedo revisar las materias que llevo aprobadas?,kardex,entrenamiento
+¿que apartado abro para ver el proceso de estancia profesional?,proceso_estadias,entrenamiento
+donde esta ubicada la politecnica de queretaro,ubicacion,entrenamiento
+¿cuanto llevo avanzado de mi plan y donde lo consulto?,kardex,entrenamiento
+¿a que modulo entro para pre-registrarme como aspirante?,preregistro,entrenamiento
+¿cual opcion de desempeno escolar muestra mi avance?,kardex,entrenamiento
+enlace del sistema integral,pagina_oficial,entrenamiento
+¿a que numero llamo para hablar con orientacion?,contacto_orientacion,entrenamiento
+¿como encuentro las fechas oficiales del periodo escolar?,calendario_escolar,entrenamiento
+¿como reviso la beca de primaria?,fuera_de_tema,entrenamiento
+necesito cambiar mi contrasena actual,recuperar_contrasena,entrenamiento
+ubicacion de la universidad,ubicacion,entrenamiento
+donde checo lo de las estadias,proceso_estadias,entrenamiento
+ingenieria en manufactura avanzada,carreras,entrenamiento
+¿la upq esta en el marques?,ubicacion,entrenamiento
+¿como actualizo mis datos personales?,actualizar_datos,entrenamiento
+"tengo mal un dato personal, ¿como lo corrijo?",actualizar_datos,entrenamiento
+¿que apartado abro para ver mi solicitud de beca?,seguimiento_beca,entrenamiento
+¿que tsu corresponde a licenciatura en comercio internacional y aduanas?,carreras,entrenamiento
+¿existe la opcion de realizar mi servicio dentro de orientacion educativa?,servicio_social_orientacion,entrenamiento
+"necesito mi folio de admision, ¿que tengo que hacer?",preregistro,entrenamiento
+¿cuanto vale un boleto de cine?,fuera_de_tema,entrenamiento
+¿como puedo restablecer la clave de mi cuenta de alumno?,recuperar_contrasena,entrenamiento
+¿cuanto cuestan los tramites en la upq?,cuotas,entrenamiento
+¿en que municipio esta la upq?,ubicacion,entrenamiento
+ubicacion upq,ubicacion,entrenamiento
+actualizar datos alumno upq,actualizar_datos,entrenamiento
+fecha de inicio de clases,calendario_escolar,entrenamiento
+busco comprar un automovil,fuera_de_tema,entrenamiento
+busco la direccion de la poli para mandar un paquete,ubicacion,entrenamiento
+¿por donde entro a mi cuenta de estudiante de la upq?,acceso_sistema,entrenamiento
+¿cuanto cuesta un iphone?,fuera_de_tema,entrenamiento
+¿el calendario escolar se puede consultar en linea?,calendario_escolar,entrenamiento
+me pasas la ubicacion de la upq porfa,ubicacion,entrenamiento
+¿como es el proceso para hacer las estadias?,proceso_estadias,entrenamiento
+¿como cambio mi informacion personal en el sistema?,actualizar_datos,entrenamiento
+¿en que fechas se realiza la titulacion?,calendario_escolar,entrenamiento
+hola upq,saludo,entrenamiento
+¿como checo las fechas del cuatrimestre?,calendario_escolar,entrenamiento
+¿desde que pagina se abre el sistema integral?,acceso_sistema,entrenamiento
+pasame el acceso de admisiones,pagina_oficial,entrenamiento
+¿cuantas materias necesito aprobadas para hacer servicio social en orientacion?,servicio_social_orientacion,entrenamiento
+licenciatura en administracion,carreras,entrenamiento
+"buen dia, ¿estas ahi?",saludo,entrenamiento
+mi contrasena temporal vencio,recuperar_contrasena,entrenamiento
+olvide mi contrasena de tiktok,fuera_de_tema,entrenamiento
+¿cuando son los examenes?,calendario_escolar,entrenamiento
+¿donde estan publicadas las cuotas de este ano?,cuotas,entrenamiento
+¿cuando se pagan los recursamientos?,calendario_escolar,entrenamiento
+¿como es el servicio social que ofrece orientacion educativa?,servicio_social_orientacion,entrenamiento
+"hola, ¿donde queda la upq?",ubicacion,entrenamiento
+¿podria indicarme donde consultar el calendario institucional de clases?,calendario_escolar,entrenamiento
+¿cuales son los pasos para acceder al portal de alumnos?,acceso_sistema,entrenamiento
+no me aparece el correo para reiniciar mi clave,recuperar_contrasena,entrenamiento
+¿cuales son los programas educativos?,carreras,entrenamiento
+¿que dieta debo seguir?,fuera_de_tema,entrenamiento
+calendario escolar upq,calendario_escolar,entrenamiento
+¿que opcion elijo en admisiones para que me den mi folio?,preregistro,entrenamiento
+"mis datos estan desactualizados, ¿que hago?",actualizar_datos,entrenamiento
+me bloquearon mi contrasena del banco,fuera_de_tema,entrenamiento
+"meti papeles para beca, ¿como se en que estado estan?",seguimiento_beca,entrenamiento
+¿como recupero mi clave de netflix?,fuera_de_tema,entrenamiento
+no puedo entrar porque olvide la clave,recuperar_contrasena,entrenamiento
+muchas gracias por tu ayuda,saludo,entrenamiento
+¿que tengo que revisar antes de empezar la estadia?,proceso_estadias,entrenamiento
+¿desde que avance de la carrera puedo entrar a servicio social en orientacion?,servicio_social_orientacion,entrenamiento
+¿cuantos meses tendria que estar en orientacion haciendo mi servicio?,servicio_social_orientacion,entrenamiento
+¿cual es la pagina oficial de la upq?,pagina_oficial,entrenamiento
+"gracias, eso era todo",saludo,entrenamiento
+"quiero saber como voy en la carrera, ¿donde lo veo?",kardex,entrenamiento
+¿donde consulto mi avance academico?,kardex,entrenamiento
+¿como llego a la universidad politecnica de queretaro?,ubicacion,entrenamiento
+necesito entrar a la pagina principal,pagina_oficial,entrenamiento
+¿cual es el plazo para pedir transporte?,calendario_escolar,entrenamiento
+¿donde puedo modificar mis datos de alumno?,actualizar_datos,entrenamiento
+quiero el enlace de la upq,pagina_oficial,entrenamiento
+necesito revisar la programacion de actividades academicas,calendario_escolar,entrenamiento
+¿que modalidad tiene ingenieria en manufactura avanzada?,carreras,entrenamiento
+¿en que parte del sistema integral esta el formato de pre-registro?,preregistro,entrenamiento
+¿podria informarme sobre la opcion de servicio social en orientacion educativa?,servicio_social_orientacion,entrenamiento
+¿como inicio mi proceso de estadia?,proceso_estadias,entrenamiento
+"perdi mi password, ¿como consigo uno nuevo?",recuperar_contrasena,entrenamiento
+que tal,saludo,entrenamiento
+"soy aspirante, ¿por donde empiezo mi pre-registro?",preregistro,entrenamiento
+¿tienen carreras sabatinas?,carreras,entrenamiento
+hey,saludo,entrenamiento
+¿con que extension me atienden en orientacion educativa?,contacto_orientacion,entrenamiento
+¿cual es la ubicacion de liverpool?,fuera_de_tema,entrenamiento
+¿en que parte del sistema esta el kardex?,kardex,entrenamiento
+sitio oficial universidad,pagina_oficial,entrenamiento
+¿cuanto cuesta la reinscripcion?,cuotas,entrenamiento
+"quiero inscribirme, ¿como consigo mi folio?",preregistro,entrenamiento
+donde veo cuanto cuesta un tramite,cuotas,entrenamiento
+¿como checo el avance de mi tramite de beca?,seguimiento_beca,entrenamiento
+¿como curo una infeccion?,fuera_de_tema,entrenamiento
+¿hay lugares para prestar servicio social en el area de orientacion?,servicio_social_orientacion,entrenamiento
+necesito comunicarme con el area de orientacion educativa,contacto_orientacion,entrenamiento
+¿que medicamento tomo para la gripe?,fuera_de_tema,entrenamiento
+necesito revisar los pasos para mi estancia,proceso_estadias,entrenamiento
+¿donde lleno el formato de pre-registro?,preregistro,entrenamiento
+¿podria decirme como acceder a la plataforma del sistema integral?,acceso_sistema,validacion
+¿cual es la ubicacion del campus?,ubicacion,validacion
+necesito poner al dia mi informacion de contacto,actualizar_datos,validacion
+¿podria indicarme el procedimiento de pre-registro para admision?,preregistro,validacion
+¿puedo hacer mi servicio social en orientacion educativa?,servicio_social_orientacion,validacion
+¿donde consulto el calendario escolar?,calendario_escolar,validacion
+¿como entro al sistema integral?,acceso_sistema,validacion
+ingenieria en tecnologias de la informacion e innovacion digital,carreras,validacion
+¿donde encuentro las tarifas actualizadas?,cuotas,validacion
+¿orientacion educativa recibe alumnos de servicio social?,servicio_social_orientacion,validacion
+como actualizo mi informacion en el sistema integral,actualizar_datos,validacion
+hola,saludo,validacion
+login sistema integral upq,acceso_sistema,validacion
+¿que pasa si no recibo el mensaje para recuperar mi cuenta?,recuperar_contrasena,validacion
+¿que tsu corresponde a ingenieria en manufactura avanzada?,carreras,validacion
+¿donde compro sushi cerca de la upq?,fuera_de_tema,validacion
+"oye, ¿donde queda la poli?",ubicacion,validacion
+holaaa,saludo,validacion
+¿donde esta el campus de la unam?,fuera_de_tema,validacion
+¿cuando juega mexico?,fuera_de_tema,validacion
+¿me podrias indicar el domicilio de la institucion?,ubicacion,validacion
+pagina del sistema,pagina_oficial,validacion
+"quiero ir a conocer el campus, ¿donde es?",ubicacion,validacion
+¿como hago el pre-registro para entrar a la upq?,preregistro,validacion
+¿que modalidad tiene ingenieria mecatronica?,carreras,validacion
+proceso de estadia upq,proceso_estadias,validacion
+¿me podria proporcionar los datos telefonicos de orientacion educativa?,contacto_orientacion,validacion
+¿a que correo me llega la recuperacion de contrasena?,recuperar_contrasena,validacion
+me interesa mecatronica,carreras,validacion
+¿como contacto a orientacion educativa?,contacto_orientacion,validacion
+necesito revisar mi avance en la carrera,kardex,validacion
+¿que computadora compro?,fuera_de_tema,validacion
+¿que tsu corresponde a licenciatura en administracion?,carreras,validacion
+¿donde pago las infracciones de mi carro?,fuera_de_tema,validacion
+¿en que va mi beca y donde lo puedo ver?,seguimiento_beca,validacion
+¿donde saco mi folio de aspirante?,preregistro,validacion
+la de software,carreras,validacion
+fechas de reinscripcion,calendario_escolar,validacion
+buenas tardes,saludo,validacion
+"oye, ¿en donde explican lo de la estadia?",proceso_estadias,validacion
+¿existe un catalogo con los pagos de la universidad?,cuotas,validacion
+no recuerdo mi contrasena del correo institucional,recuperar_contrasena,validacion
+¿que tiempo hara manana?,fuera_de_tema,validacion
+url oficial upq,pagina_oficial,validacion
+¿que tsu corresponde a ingenieria en tecnologias de la informacion e innovacion digital?,carreras,validacion
+ubicacion por favor,ubicacion,validacion
+"se me olvido mi contra, que hago",recuperar_contrasena,validacion
+¿donde aparece mi historial de materias?,kardex,validacion
+me ayudas a encontrar los costos de la uni,cuotas,validacion
+¿cuando inicia el periodo de reinscripcion?,calendario_escolar,validacion
+¿donde esta el portal de alumnos?,pagina_oficial,validacion
+¿que opcion abro en el sistema integral para ver las fechas escolares?,calendario_escolar,validacion
+¿donde reviso el estado de mi beca?,seguimiento_beca,validacion
+me das el numero de orientacion porfa,contacto_orientacion,validacion
+"antes de pagar, ¿donde checo el costo?",cuotas,validacion
+kardex upq,kardex,validacion
+estado de mi beca upq,seguimiento_beca,validacion
+busco tacos cerca de la universidad,fuera_de_tema,validacion
+¿cuando empieza el cuatrimestre?,calendario_escolar,validacion
+¿por donde consulto lo relacionado con mis practicas de estadia?,proceso_estadias,validacion
+¿me ayudas? ya no recuerdo mi clave de acceso,recuperar_contrasena,validacion
+"buenas, ¿me ayudas?",saludo,validacion
+¿cuantas horas dura el servicio social en orientacion educativa?,servicio_social_orientacion,validacion
+¿que boton presiono para actualizar mi informacion?,actualizar_datos,validacion
+fechas de carga academica,calendario_escolar,validacion
+¿como consulto el calendario academico vigente?,calendario_escolar,prueba
+¿que modalidad tiene ingenieria en tecnologias de la informacion e innovacion digital?,carreras,prueba
+¿son 480 horas las del servicio social en orientacion?,servicio_social_orientacion,prueba
+¿puedo postularme para servicio social con orientacion?,servicio_social_orientacion,prueba
+no me acuerdo de mi contrasena del sistema integral,recuperar_contrasena,prueba
+¿por donde queda la universidad?,ubicacion,prueba
+¿hay forma de rastrear mi solicitud de beca?,seguimiento_beca,prueba
+¿me explicas como obtener el folio de nuevo ingreso?,preregistro,prueba
+¿como veo mi kardex?,kardex,prueba
+¿en que parte del sistema esta el calendario escolar?,calendario_escolar,prueba
+¿que carreras tiene el tec de monterrey?,fuera_de_tema,prueba
+"quiero saber como funcionan las estadias, ¿donde lo veo?",proceso_estadias,prueba
+se me olvido mi clave del sistema,recuperar_contrasena,prueba
+¿cual es el precio del dolar?,fuera_de_tema,prueba
+me interesa tecnologias de la informacion e innovacion digital,carreras,prueba
+buen dia,saludo,prueba
+¿que carreras hay en modalidad mixta?,carreras,prueba
+¿cuales son los pasos para actualizar mi perfil de estudiante?,actualizar_datos,prueba
+"hola, ¿podemos hablar?",saludo,prueba
+¿que datos necesito para entrar al sistema integral?,acceso_sistema,prueba
+¿podria explicarme como modificar mis datos en el sistema integral?,actualizar_datos,prueba
+"quiero estudiar en la politecnica, ¿como me registro como aspirante?",preregistro,prueba
+ubicacion,ubicacion,prueba
+no se como meterme al sistema de alumnos,acceso_sistema,prueba
+¿como cambio mi contrasena si la olvide?,recuperar_contrasena,prueba
+¿donde puedo consultar los pasos de la estadia?,proceso_estadias,prueba
+"oye, ¿donde me apunto para que me den folio de ingreso?",preregistro,prueba
+¿como me informo sobre el tramite de estancias?,proceso_estadias,prueba
+¿como consulto las materias de mi plan de estudios?,kardex,prueba
+¿donde puedo ver el calendario de la upq?,calendario_escolar,prueba
+¿cuando fue la titulacion de octubre de 2026?,calendario_escolar,prueba
+pasame el sitio web de la universidad,pagina_oficial,prueba
+¿que hay que abrir en el sistema integral para ver el kardex?,kardex,prueba
+¿que tsu corresponde a ingenieria de datos e inteligencia artificial?,carreras,prueba
+¿cuanto vale una hamburguesa en el restaurante?,fuera_de_tema,prueba
+¿podria indicarme como dar seguimiento a mi solicitud de beca?,seguimiento_beca,prueba
+¿como obtengo mi folio de admision?,preregistro,prueba
+¿quien es el mejor cantante?,fuera_de_tema,prueba
+me interesa comercio internacional y aduanas,carreras,prueba
+¿como ingreso al sistema escolar desde la pagina de la universidad?,acceso_sistema,prueba
+no recuerdo mi contrasena de spotify,fuera_de_tema,prueba
+¿podria indicarme donde consultar mi progreso academico?,kardex,prueba
+¿donde veo los costos de los tramites?,cuotas,prueba
+"ya solicite beca, ¿donde le doy seguimiento?",seguimiento_beca,prueba
+¿que modalidad tiene licenciatura en comercio internacional y aduanas?,carreras,prueba
+¿como me puedo poner en contacto con los de orientacion educativa?,contacto_orientacion,prueba
+¿en que municipio esta el campus?,ubicacion,prueba
+¿hay forma de volver a entrar si olvide mis datos de acceso?,recuperar_contrasena,prueba
+¿me ayudas a ingresar al sistema integral?,acceso_sistema,prueba
+¿donde esta la upq?,ubicacion,prueba
+necesito cambiar la contrasena de mi wifi,fuera_de_tema,prueba
+¿como invierto en acciones?,fuera_de_tema,prueba
+buenos dias,saludo,prueba
+ubicacion de la escuela,ubicacion,prueba
+mi contrasena ya no me funciona y no la recuerdo,recuperar_contrasena,prueba
+telefono orientacion educativa upq,contacto_orientacion,prueba
+¿que tsu corresponde a ingenieria en tecnologia automotriz?,carreras,prueba
+"quiero hacer mi servicio en orientacion, ¿se puede?",servicio_social_orientacion,prueba
+"quiero hablar con alguien de orientacion, ¿a donde marco?",contacto_orientacion,prueba
+quiero informacion de administracion,carreras,prueba
+¿cuando se solicito el transporte?,calendario_escolar,prueba
+web de la universidad,pagina_oficial,prueba
+¿que requisitos piden para el servicio social en orientacion educativa?,servicio_social_orientacion,prueba
+¿donde consulto el catalogo de cuotas?,cuotas,prueba
+licenciatura en comercio internacional y aduanas,carreras,prueba
+que onda,saludo,prueba
+¿en que seccion del sistema integral aparecen las cuotas?,cuotas,prueba
+"oye, ¿como le cambio a mis datos en la plataforma?",actualizar_datos,prueba
+cuotas upq,cuotas,prueba
+¿donde consulto el proceso de estadia?,proceso_estadias,prueba
+¿cuando son las reinscripciones?,calendario_escolar,prueba
+buenas noches,saludo,prueba
+¿cuales son las extensiones del departamento de orientacion?,contacto_orientacion,prueba
+mandame la liga de la universidad,pagina_oficial,prueba
+¿donde aparecen las solicitudes de beca que registre?,seguimiento_beca,prueba
+"quiero poner mi nuevo correo en mi perfil, ¿como le hago?",actualizar_datos,prueba
+¿como reparo mi celular?,fuera_de_tema,prueba
+link de la upq,pagina_oficial,prueba
+¿hay algun calendario donde vengan las fechas de la universidad?,calendario_escolar,prueba
+¿cuanto cuesta el proceso de admision?,cuotas,prueba
+¿me pasas la ubicacion?,ubicacion,prueba

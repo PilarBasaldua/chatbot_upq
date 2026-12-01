@@ -1,0 +1,16 @@
+﻿,acceso_sistema,actualizar_datos,calendario_escolar,carreras,contacto_orientacion,cuotas,kardex,pagina_oficial,preregistro,proceso_estadias,recuperar_contrasena,saludo,seguimiento_beca,servicio_social_orientacion,ubicacion
+acceso_sistema,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+actualizar_datos,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+calendario_escolar,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0
+carreras,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0
+contacto_orientacion,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0
+cuotas,1,0,0,0,0,2,1,0,1,0,0,0,0,0,0
+kardex,1,0,1,0,0,0,2,0,0,0,0,0,0,0,0
+pagina_oficial,0,0,0,0,0,0,0,1,0,0,0,0,0,0,3
+preregistro,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0
+proceso_estadias,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0
+recuperar_contrasena,0,1,0,0,0,0,0,0,0,0,4,0,0,0,0
+saludo,0,0,0,1,0,0,0,0,0,0,0,4,0,0,0
+seguimiento_beca,0,0,1,0,0,0,0,0,0,0,0,0,3,0,0
+servicio_social_orientacion,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0
+ubicacion,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6

@@ -1,0 +1,58 @@
+﻿pregunta,esperada,predicha,fallback,confianza,margen,respuesta
+"Hola, buen día",saludo,saludo,False,0.7824859871919524,0.7562080768249327,"¡Hola! Qué gusto saludarte. Puedo ayudarte con información de la UPQ, carreras, trámites y fechas documentadas. ¿Qué te gustaría consultar?"
+ubi porfa,ubicacion,ubicacion,False,0.42836277952950963,0.33565896100338066,"¡Claro! La Universidad Politécnica de Querétaro se encuentra en Carretera Estatal 420 s/n, El Marqués, Querétaro, C. P. 76240.
+
+Si necesitas llegar desde un punto específico, dime desde dónde sales. No tengo rutas calculadas, pero puedes abrir el mapa para planear tu recorrido."
+Perdi mi cont5rasela del sistema,recuperar_contrasena,recuperar_contrasena,False,0.7309256913548174,0.6952368522044693,"No te preocupes, te explico las opciones para recuperar tu acceso al Sistema Integral:
+
+1. Abre el acceso de alumnos y busca «¿Olvidaste tu contraseña?».
+2. Escribe el correo registrado y revisa tu bandeja de entrada y spam.
+3. Sigue las instrucciones del mensaje de recuperación.
+4. Si no recibes el mensaje o sigues sin entrar, las preguntas frecuentes de la UPQ indican escribir a servicios.estudiantiles@upq.edu.mx, solicitando actualizar la contraseña del SII e incluyendo nombre completo y matrícula.
+
+No envíes tu contraseña. Si se trata del correo institucional, el contacto es info.tic@upq.edu.mx. El formulario de contraseña temporal o vencida requiere conocer la contraseña actual y es un trámite diferente."
+No puedo acceder a mi correo institucional,recuperar_contrasena,recuperar_contrasena,False,0.2601587774472618,0.17642640716499972,"No te preocupes. Para recuperar la contraseña de tu correo institucional, las preguntas frecuentes de la UPQ indican:
+
+1. Envía un correo a info.tic@upq.edu.mx desde una cuenta a la que sí tengas acceso.
+2. Solicita la actualización de contraseña de tu correo institucional e incluye nombre completo y matrícula.
+3. Espera las indicaciones del área TIC.
+
+No envíes contraseñas. Este procedimiento corresponde al correo, no al Sistema Integral."
+Quiero actualizar mi contraseña vencida,recuperar_contrasena,recuperar_contrasena,False,0.6469185043934994,0.5972066701014792,"Si conoces tu contraseña actual y necesitas actualizar una temporal o vencida:
+
+1. Abre el formulario de actualización.
+2. Escribe tu usuario y contraseña actual.
+3. Elige una nueva contraseña de al menos ocho caracteres alfanuméricos.
+4. Confírmala y envía el formulario.
+
+Si olvidaste la contraseña actual, dime que necesitas recuperarla; este formulario no sustituye la recuperación."
+¿Qué programas puedo estudiar en la UPQ?,carreras,carreras,False,0.5417497402332779,0.44759690703644234,"La convocatoria del segundo proceso de admisión para septiembre de 2026 incluye estas siete carreras:
+
+1. Licenciatura en Comercio Internacional y Aduanas.
+2. Licenciatura en Administración.
+3. Ingeniería Mecatrónica.
+4. Ingeniería en Tecnología Automotriz.
+5. Ingeniería en Manufactura Avanzada.
+6. Ingeniería en Tecnologías de la Información e Innovación Digital.
+7. Ingeniería de Datos e Inteligencia Artificial.
+
+¿Cuál te interesa? Puedes escribir su nombre y te comparto la modalidad y el TSU asociado que aparecen en esa convocatoria. Esta lista no confirma una nueva convocatoria de ingreso."
+¿Dónde está el link oficial de la UPQ?,pagina_oficial,pagina_oficial,False,0.5608845685661501,0.41133603160743437,"Claro, aquí tienes los accesos de la universidad. Puedes abrir la página oficial de la UPQ, el Sistema Integral de alumnos o el módulo de Admisiones desde los enlaces de abajo.
+
+Si me dices qué información buscas, intentaré explicártela aquí antes de enviarte a otra página."
+¿Qué día empieza la reinscripción de 2026?,calendario_escolar,cuotas,False,0.15404068178307642,0.04157740407654856,"Te comparto la información disponible, indicando el periodo:
+
+• Reinscripción ordinaria de septiembre-diciembre de 2026: 45 UMA.
+• Reinscripción extemporánea del mismo periodo: 49.35 UMA.
+• El segundo proceso de admisión de 2026 señala 15.93 UMA vigentes al realizar el pago.
+
+Son importes de esas convocatorias, no precios confirmados para un nuevo periodo. No los convierto a pesos sin verificar el valor aplicable de la UMA.
+
+Para conocer el importe de otro trámite:
+1. Entra al Sistema Integral.
+2. Consulta «Catálogo de cuotas».
+3. Revisa la referencia que emita el sistema para tu trámite antes de pagar."
+¿Cuándo son las vacaciones de 2027?,calendario_escolar,calendario_escolar,True,0.6751341061773426,0.6056990815131067,"No estoy segura de qué información necesitas. Puedo ayudarte con ubicación, acceso, contraseñas, carreras y fechas documentadas de la UPQ. ¿Puedes decirme el trámite o tema que buscas?"
+¿Dónde compro una hamburguesa junto a la UPQ?,fuera_de_tema,ubicacion,True,0.3688480648724803,0.26706502605108673,"No estoy segura de qué información necesitas. Puedo ayudarte con ubicación, acceso, contraseñas, carreras y fechas documentadas de la UPQ. ¿Puedes decirme el trámite o tema que buscas?"
+¿Quién ganó el mundial?,fuera_de_tema,calendario_escolar,True,0.1096478362606469,0.00343201751631185,"No estoy segura de qué información necesitas. Puedo ayudarte con ubicación, acceso, contraseñas, carreras y fechas documentadas de la UPQ. ¿Puedes decirme el trámite o tema que buscas?"
+¿Cómo recupero mi contraseña de Instagram?,fuera_de_tema,recuperar_contrasena,True,0.6300609019799158,0.592165877929161,"No estoy segura de qué información necesitas. Puedo ayudarte con ubicación, acceso, contraseñas, carreras y fechas documentadas de la UPQ. ¿Puedes decirme el trámite o tema que buscas?"

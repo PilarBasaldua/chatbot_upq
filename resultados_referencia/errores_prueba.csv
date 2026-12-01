@@ -1,0 +1,14 @@
+﻿pregunta,real,prediccion
+¿cuales son los pasos para actualizar mi perfil de estudiante?,actualizar_datos,acceso_sistema
+"quiero estudiar en la politecnica, ¿como me registro como aspirante?",preregistro,carreras
+¿que hay que abrir en el sistema integral para ver el kardex?,kardex,acceso_sistema
+¿como ingreso al sistema escolar desde la pagina de la universidad?,acceso_sistema,pagina_oficial
+¿podria indicarme donde consultar mi progreso academico?,kardex,calendario_escolar
+¿hay forma de volver a entrar si olvide mis datos de acceso?,recuperar_contrasena,actualizar_datos
+web de la universidad,pagina_oficial,ubicacion
+¿donde consulto el catalogo de cuotas?,cuotas,kardex
+que onda,saludo,carreras
+¿cuales son las extensiones del departamento de orientacion?,contacto_orientacion,carreras
+mandame la liga de la universidad,pagina_oficial,ubicacion
+"quiero poner mi nuevo correo en mi perfil, ¿como le hago?",actualizar_datos,acceso_sistema
+link de la upq,pagina_oficial,ubicacion

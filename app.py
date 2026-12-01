@@ -16,7 +16,6 @@ from motor_chat import responder, html_enlaces, normalizar
 
 st.set_page_config(
     page_title="UPQ · Asistente universitario",
-    page_icon="💬",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -29,659 +28,163 @@ HISTORIAL = BASE / "historial_chat.sqlite3"
 # Diseño
 # ─────────────────────────────────────────────
 
-st.markdown("""
-<style>
-:root {
-    --fondo: #071E31;
-    --texto: #F3F7FC;
-    --secundario: #B9CDE0;
-    --rojo: #B6535C;
-    --borde: rgba(205, 226, 245, .28);
-    --vidrio: rgba(105, 151, 186, .10);
-}
-
-.stApp {
-    background:
-        radial-gradient(ellipse at 75% 20%,
-            rgba(44, 100, 137, .30), transparent 65%),
-        linear-gradient(125deg, #061A2B, #0C2C43);
-    color: var(--texto);
-    color-scheme: dark;
-}
-
-[data-testid="stHeader"] {
-    background: transparent;
-}
-
-[data-testid="stMainBlockContainer"] {
-    max-width: 1500px;
-    padding: 1rem 1.4rem 2rem;
-}
-
-[data-testid="stSidebar"] {
-    background: rgba(5, 25, 42, .62);
-    border-right: 1px solid rgba(205, 226, 245, .08);
-    backdrop-filter: blur(20px);
-}
-
-[data-testid="stSidebar"] > div:first-child {
-    padding-top: 1.4rem;
-}
-
-.marca {
-    text-align: center;
-    padding: 8px 0 30px;
-}
-
-.marca-titulo {
-    font-size: 43px;
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -1.5px;
-    color: #F6FAFF;
-}
-
-.marca-subtitulo {
-    color: #D0DFEC;
-    font-size: 14px;
-    margin-top: 7px;
-}
-
-.historial-titulo {
-    color: #B9CDE0;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    margin: 28px 0 14px;
-}
-
-.fecha-historial {
-    color: #8FAAC0;
-    font-size: 11px;
-    margin: 14px 0 5px;
-}
-
-[data-testid="stSidebar"] .stButton button {
-    justify-content: flex-start;
-    text-align: left;
-    white-space: normal;
-    min-height: 43px;
-    font-size: 13px;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 11px;
-    color: #E9F1F8;
-    transition: background .18s ease;
-}
-
-[data-testid="stSidebar"] .stButton button:hover {
-    background: rgba(139, 181, 212, .12);
-    border-color: rgba(205, 226, 245, .18);
-    color: white;
-}
-
-[data-testid="stSidebar"] button[kind="primary"] {
-    background: rgba(114, 162, 198, .18);
-    border: 1px solid rgba(205, 226, 245, .28);
-    color: white;
-}
-
-.st-key-nueva_conversacion button {
-    justify-content: center !important;
-    border: 1px solid rgba(225, 238, 250, .70) !important;
-    min-height: 45px !important;
-    font-weight: 600;
-}
-
-.st-key-panel_chat {
-    background: rgba(102, 150, 185, .10);
-    border: 1px solid rgba(216, 235, 250, .35);
-    border-radius: 24px;
-    padding: 24px 30px 20px;
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.10),
-        0 20px 65px rgba(0,0,0,.12);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    min-height: calc(100vh - 90px);
-}
-
-.encabezado {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 0 0 18px;
-    border-bottom: 1px solid rgba(205, 226, 245, .18);
-}
-
-.encabezado-titulo {
-    color: #F5F9FD;
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: -.5px;
-}
-
-.encabezado-subtitulo {
-    color: #BFD1E1;
-    font-size: 13px;
-    margin-top: 3px;
-}
-
-.enlace-oficial {
-    color: #E7F1FA !important;
-    text-decoration: none;
-    font-size: 13px;
-    white-space: nowrap;
-}
-
-.enlace-oficial:hover {
-    text-decoration: underline;
-}
-
-.bienvenida {
-    text-align: center;
-    padding: 65px 12px 30px;
-}
-
-.bienvenida-etiqueta {
-    color: #D27A80;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
-}
-
-.bienvenida h1 {
-    color: #F5F9FE;
-    font-size: clamp(30px, 3.5vw, 49px);
-    font-weight: 400;
-    line-height: 1.18;
-    letter-spacing: -1.3px;
-    margin: 0;
-    padding: 0;
-}
-
-.bienvenida h1 strong {
-    font-weight: 750;
-}
-
-.bienvenida p {
-    color: #B9CFE2;
-    font-size: 17px;
-    margin-top: 20px;
-}
-
-.st-key-compositor_inicio,
-.st-key-compositor_chat {
-    width: min(100%, 850px);
-    margin: 0 auto;
-}
-
-[data-testid="stChatInput"] {
-    background: rgba(164, 201, 227, .08) !important;
-    border: 1px solid rgba(213, 233, 249, .48) !important;
-    border-radius: 20px !important;
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.08),
-        0 10px 30px rgba(0,0,0,.10);
-    backdrop-filter: blur(18px);
-}
-
-[data-testid="stChatInput"] textarea {
-    background: transparent !important;
-    color: #F2F7FC !important;
-    caret-color: #DF969B;
-    font-size: 16px !important;
-}
-
-[data-testid="stChatInput"] textarea::placeholder {
-    color: #C4D6E5 !important;
-    opacity: 1;
-}
-
-[data-testid="stChatInputSubmitButton"] {
-    background: var(--rojo) !important;
-    color: white !important;
-    border-radius: 12px !important;
-}
-
-[data-testid="stChatInputSubmitButton"]:hover {
-    background: #C0646C !important;
-}
-
-.sugerencias-titulo {
-    color: #D1E0ED;
-    font-size: 14px;
-    text-align: center;
-    margin: 26px 0 8px;
-}
-
-.st-key-sugerencias {
-    max-width: 850px;
-    margin: 0 auto;
-}
-
-.st-key-sugerencias button {
-    background: rgba(164, 201, 227, .05);
-    border: 1px solid rgba(213, 233, 249, .38);
-    color: #EDF5FC;
-    border-radius: 24px;
-    min-height: 42px;
-    font-size: 12px;
-}
-
-.st-key-sugerencias button:hover {
-    background: rgba(164, 201, 227, .15);
-    border-color: rgba(213, 233, 249, .7);
-    color: white;
-}
-
-.nota-inicio {
-    color: #ADC5D9;
-    text-align: center;
-    font-size: 13px;
-    margin: 24px 0 55px;
-}
-
-.titulo-conversacion {
-    color: #C7D9E8;
-    font-size: 12px;
-    text-align: center;
-    margin: 24px 0;
-}
-
-.fila-mensaje {
-    display: flex;
-    margin: 0 auto 20px;
-    max-width: 900px;
-    width: 100%;
-}
-
-.fila-mensaje.usuario {
-    justify-content: flex-end;
-}
-
-.fila-mensaje.asistente {
-    justify-content: flex-start;
-}
-
-.burbuja {
-    max-width: 84%;
-    padding: 17px 20px 11px;
-    border: 1px solid rgba(205, 226, 245, .20);
-    box-shadow: 0 6px 20px rgba(0,0,0,.07);
-}
-
-.usuario .burbuja {
-    background: rgba(69, 116, 157, .38);
-    border-radius: 20px 20px 5px 20px;
-}
-
-.asistente .burbuja {
-    background: rgba(157, 194, 222, .08);
-    border-radius: 20px 20px 20px 5px;
-    backdrop-filter: blur(15px);
-}
-
-.autor {
-    color: #D98B91;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    margin-bottom: 8px;
-}
-
-.usuario .autor {
-    color: #C9DDED;
-}
-
-.contenido {
-    color: #EDF4FA;
-    font-size: 15px;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-.contenido a {
-    color: #E8A1A6;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    font-weight: 600;
-}
-
-.enlaces-respuesta {
-    margin-top: 13px;
-    line-height: 2;
-}
-
-.hora {
-    text-align: right;
-    font-size: 10px;
-    color: #AFC6D8;
-    margin-top: 10px;
-}
-
-.stDownloadButton button {
-    color: #EAF3FB;
-    background: rgba(157, 194, 222, .08);
-    border: 1px solid rgba(205, 226, 245, .28);
-    border-radius: 12px;
-}
-
-.pie {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    color: #AFC5D8;
-    font-size: 11px;
-    border-top: 1px solid rgba(205, 226, 245, .08);
-    padding-top: 18px;
-    margin-top: 30px;
-}
-
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-    color: #C8DAE9;
-}
-
-@media (max-width: 700px) {
-    [data-testid="stMainBlockContainer"] {
-        padding: .7rem .65rem 1rem;
-    }
-
-    .st-key-panel_chat {
-        padding: 18px 15px;
-        border-radius: 19px;
-    }
-
-    .bienvenida {
-        padding: 42px 0 22px;
-    }
-
-    .bienvenida h1 {
-        font-size: 31px;
-    }
-
-    .bienvenida p {
-        font-size: 14px;
-    }
-
-    .encabezado {
-        gap: 10px;
-    }
-
-    .encabezado-titulo {
-        font-size: 18px;
-    }
-
-    .encabezado-subtitulo,
-    .enlace-oficial {
-        font-size: 11px;
-    }
-
-    .burbuja {
-        max-width: 95%;
-        padding: 14px;
-    }
-
-    .contenido {
-        font-size: 14px;
-    }
-}
-</style>
-""", unsafe_allow_html=True)
-st.markdown("""
-<style>
-/* Quita la división vertical del panel lateral */
-[data-testid="stSidebar"],
-[data-testid="stSidebar"] > div,
-[data-testid="stSidebarContent"] {
-    border: none !important;
-    border-right: none !important;
-    box-shadow: none !important;
-}
-
-[data-testid="stSidebar"] {
-    background: transparent !important;
-}
-
-/* Evita el espacio excesivo sobre UPQ */
-[data-testid="stSidebarUserContent"] {
-    padding-top: 12px !important;
-}
-
-.marca {
-    text-align: center;
-    padding: 12px 0 24px;
-}
-
-/* Contenedor real de cada conversación */
-div[class*="st-key-tarjeta_historial_"] {
-    position: relative;
-    padding: 4px 8px;
-    margin-bottom: 9px;
-    border-radius: 15px;
-    border: 1px solid rgba(173, 207, 234, .20);
-    background: rgba(99, 148, 184, .07);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .04),
-        0 6px 16px rgba(0, 0, 0, .12);
-    transition:
-        background .2s ease,
-        border-color .2s ease,
-        transform .2s ease;
-}
-
-div[class*="st-key-tarjeta_historial_"]:hover {
-    background: rgba(109, 163, 204, .15);
-    border-color: rgba(184, 219, 245, .36);
-    transform: translateX(2px);
-}
-
-div[class*="st-key-tarjeta_historial_activa_"] {
-    background: rgba(82, 139, 185, .28);
-    border-color: rgba(174, 211, 240, .28);
-    border-left: 3px solid #BD626B;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .07),
-        0 8px 20px rgba(0, 0, 0, .18);
-}
-
-/* Título y fecha alineados a la izquierda */
-div[class*="st-key-tarjeta_historial_"] button {
-    width: 100% !important;
-    min-height: 62px !important;
-    justify-content: flex-start !important;
-    text-align: left !important;
-    padding: 8px 10px !important;
-    border: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    transform: none !important;
-}
-
-div[class*="st-key-tarjeta_historial_"]
-[data-testid="stMarkdownContainer"] {
-    width: 100%;
-    text-align: left !important;
-}
-
-div[class*="st-key-tarjeta_historial_"] button p {
-    white-space: pre-line !important;
-    text-align: left !important;
-    line-height: 1.65 !important;
-    color: #E8F2FA !important;
-    font-size: 13px !important;
-}
-
-div[class*="st-key-tarjeta_historial_"] button p::first-line {
-    font-weight: 650;
-    color: #FFFFFF;
-}
-
-/* Ancho compartido del formulario y las sugerencias */
-.st-key-compositor_inicio,
-.st-key-compositor_chat,
-.st-key-sugerencias {
-    width: 100% !important;
-    max-width: 850px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-}
-
-/* Un único borde para el cuadro de pregunta */
-.st-key-formulario_inicio,
-.st-key-formulario_chat {
-    background: rgba(132, 177, 209, .08) !important;
-    border: 1px solid rgba(205, 228, 246, .48) !important;
-    border-radius: 22px !important;
-    padding: 10px 18px 12px !important;
-    overflow: hidden;
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .10),
-        0 14px 35px rgba(0, 0, 0, .22) !important;
-    transition: border-color .2s ease, box-shadow .2s ease;
-}
-
-.st-key-formulario_inicio:focus-within,
-.st-key-formulario_chat:focus-within {
-    border-color: rgba(215, 236, 252, .85) !important;
-    box-shadow:
-        0 0 0 3px rgba(147, 191, 224, .08),
-        0 16px 38px rgba(0, 0, 0, .25) !important;
-}
-
-/* Quita todas las capas y bordes propios del textarea */
-div[class*="st-key-formulario_"] [data-testid="stTextArea"],
-div[class*="st-key-formulario_"] [data-baseweb="textarea"],
-div[class*="st-key-formulario_"] [data-baseweb="base-input"],
-div[class*="st-key-formulario_"] [data-baseweb="textarea"] > div {
-    background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-}
-
-div[class*="st-key-formulario_"] textarea {
-    background: transparent !important;
-    color: #F2F7FC !important;
-    -webkit-text-fill-color: #F2F7FC !important;
-    caret-color: #F2F7FC !important;
-    border: none !important;
-    box-shadow: none !important;
-    font-size: 16px !important;
-    line-height: 1.5 !important;
-    padding: 12px 4px !important;
-    resize: none !important;
-}
-
-div[class*="st-key-formulario_"] textarea::placeholder {
-    color: #BED0E0 !important;
-    -webkit-text-fill-color: #BED0E0 !important;
-    opacity: 1 !important;
-}
-
-.compositor-etiqueta {
-    color: #C7D9E8;
-    font-size: 12px;
-    padding: 13px 4px 0;
-}
-
-/* Botón de envío alineado abajo a la derecha */
-div[class*="st-key-formulario_"]
-[data-testid="stFormSubmitButton"] button {
-    background: #B6535C !important;
-    color: #FFFFFF !important;
-    border: 1px solid rgba(255, 255, 255, .09) !important;
-    border-radius: 13px !important;
-    min-height: 44px !important;
-    font-size: 24px !important;
-    box-shadow: 0 5px 14px rgba(0, 0, 0, .20);
-    transition: transform .18s ease, background .18s ease;
-}
-
-div[class*="st-key-formulario_"]
-[data-testid="stFormSubmitButton"] button:hover {
-    background: #C36972 !important;
-    transform: translateY(-2px);
-}
-
-div[class*="st-key-formulario_"]
-[data-testid="stFormSubmitButton"] button p {
-    color: #FFFFFF !important;
-    font-size: 24px !important;
-}
-
-/* Reduce espacios internos automáticos del formulario */
-div[class*="st-key-formulario_"] [data-testid="stVerticalBlock"] {
-    gap: 5px !important;
-}
-
-/* Profundidad del panel y de los mensajes */
-.st-key-panel_chat {
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .10),
-        0 24px 60px rgba(0, 0, 0, .20);
-}
-
-.burbuja {
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .06),
-        0 8px 24px rgba(0, 0, 0, .15);
-}
-
-.st-key-sugerencias button {
-    box-shadow: 0 5px 14px rgba(0, 0, 0, .12);
-    transition: transform .18s ease, background .18s ease;
-}
-
-.st-key-sugerencias button:hover {
-    transform: translateY(-2px);
-}
-
-/* Animación discreta de la bienvenida */
-@keyframes entrada-suave {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.bienvenida {
-    animation: entrada-suave .4s ease-out both;
-}
-
-.st-key-borrar_conversacion button {
-    color: #E4ADB3 !important;
-    border: 1px solid rgba(189, 98, 107, .35) !important;
-    justify-content: center !important;
-}
-
-.st-key-borrar_conversacion button:hover {
-    background: rgba(182, 83, 92, .15) !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .bienvenida {
-        animation: none !important;
-    }
-
-    div[class*="st-key-tarjeta_historial_"],
-    div[class*="st-key-formulario_"],
-    div[class*="st-key-formulario_"] button,
-    .st-key-sugerencias button {
-        transition: none !important;
-        transform: none !important;
-    }
-}
-</style>
-""", unsafe_allow_html=True)
-
 
 # ─────────────────────────────────────────────
 # Verificación del modelo
 # ─────────────────────────────────────────────
+
+st.markdown('''<style>
+:root {color-scheme:dark; --text:#edf5fc; --muted:#b7cddd; --red:#b6535c;}
+.stApp {background:radial-gradient(ellipse at 80% 15%,#173c53 0%,#0c283d 55%,#071c2d 100%);color:var(--text);}
+[data-testid="stHeader"] {background:transparent;height:0;}
+[data-testid="stToolbar"],footer {display:none!important;}
+[data-testid="stMain"] {position:relative;height:100dvh!important;overflow:hidden!important;}
+[data-testid="stMainBlockContainer"] {position:absolute!important;inset:16px 20px!important;width:auto!important;max-width:none!important;height:auto!important;padding:0!important;box-sizing:border-box;}
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] {height:100%!important;min-height:0!important;gap:0!important;}
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:has(style) {height:0!important;min-height:0!important;overflow:hidden!important;}
+section[data-testid="stSidebar"] {top:16px!important;margin:0 0 0 16px!important;height:calc(100dvh - 32px)!important;min-width:280px;max-width:340px;border:0!important;border-radius:24px;background:linear-gradient(160deg,#183d55,#0b2438)!important;box-shadow:8px 12px 30px #0005,inset 0 1px 0 #cbe5ff1a!important;overflow:hidden;}
+[data-testid="stSidebarContent"] {height:100%;overflow-y:auto;padding-top:0!important;}
+[data-testid="stSidebarUserContent"] {padding:24px 20px!important;}
+[data-testid="stSidebarHeader"] {padding:4px 12px!important;min-height:28px;}
+[data-testid="stSidebarResizeHandle"],[data-testid="stSidebarResizeHandle"]::before,[data-testid="stSidebarResizeHandle"]::after {background:transparent!important;border:0!important;box-shadow:none!important;}
+.marca {text-align:center;padding:0 0 24px;}
+.marca-titulo {display:block;font-size:42px;line-height:1.2;letter-spacing:-1.5px;color:#fff;}
+.marca-subtitulo {display:block;font-size:13px;margin-top:7px;color:#c0d4e4;}
+.historial-titulo {font-size:11px;letter-spacing:1.8px;color:#b8cfdf;font-weight:700;margin:26px 0 14px;}
+[data-testid="stSidebar"] button {color:#eff6fc!important;}
+.st-key-nueva_conversacion button {width:100%;min-height:44px;background:#91c0e318!important;border:1px solid #c3dff15c!important;border-radius:12px;color:#fff!important;}
+div[class*="st-key-tarjeta_historial_"] {padding:3px 6px;margin-bottom:9px;background:#04132138;border:1px solid #aecde52e;border-radius:14px;box-shadow:0 6px 15px #0002;transition:background .18s,transform .18s;}
+div[class*="st-key-tarjeta_historial_activa_"] {background:#639dcb38;border-left:3px solid #c56b75;}
+div[class*="st-key-tarjeta_historial_"]:hover {background:#6ba3cd26;transform:translateX(2px);}
+div[class*="st-key-tarjeta_historial_"] button {width:100%;min-height:60px;border:0!important;box-shadow:none!important;background:transparent!important;text-align:left!important;justify-content:flex-start!important;padding:6px 10px!important;}
+div[class*="st-key-tarjeta_historial_"] button [data-testid="stMarkdownContainer"] {width:100%;text-align:left!important;}
+div[class*="st-key-tarjeta_historial_"] button p {white-space:pre-line!important;line-height:1.65;font-size:13px;color:#d6e5f1!important;}
+div[class*="st-key-tarjeta_historial_"] button p::first-line {font-weight:650;color:#fff;}
+.st-key-borrar_conversacion button {width:100%;margin-top:15px;background:transparent;color:#e5a5ae!important;border:1px solid #b6535c66;border-radius:12px;}
+/* Marco de altura única. La cuadrícula reserva espacio real para cada zona. */
+.st-key-panel_chat {height:100%!important;min-height:0!important;box-sizing:border-box;padding:22px 26px 16px;border:1px solid #d2eaff4a;border-radius:24px;background:#8bbadc12;backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 #fff1,0 18px 45px #0003;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto auto;gap:12px!important;overflow:hidden!important;}
+/* Los anchos de Streamlit son flexibles: al usar grid deben ocupar la columna completa. */
+.st-key-panel_chat > div {grid-column:1 / -1!important;width:100%!important;max-width:100%!important;min-width:0!important;justify-self:stretch!important;box-sizing:border-box!important;}
+.st-key-panel_chat > [data-testid="stLayoutWrapper"] {align-self:stretch!important;}
+.st-key-panel_chat .topbar {width:100%!important;box-sizing:border-box;}
+.st-key-area_mensajes {width:100%!important;box-sizing:border-box!important;}
+.st-key-area_mensajes > [data-testid="stElementContainer"] {width:100%!important;max-width:100%!important;}
+.st-key-composer {width:100%!important;max-width:850px!important;margin-left:auto!important;margin-right:auto!important;}
+[data-testid="stLayoutWrapper"]:has(> .st-key-panel_chat) {height:100%!important;min-height:0!important;flex:1 1 0!important;}
+.st-key-panel_chat > div:has(.topbar) {grid-row:1;min-height:0!important;}
+.st-key-panel_chat > div:has(> .st-key-area_mensajes),
+.st-key-panel_chat > div:has(> div > .st-key-area_mensajes),
+.st-key-panel_chat > .st-key-area_mensajes {grid-row:2;min-height:0!important;height:100%!important;overflow:hidden;}
+.st-key-panel_chat > div:has(.st-key-composer),
+.st-key-panel_chat > .st-key-composer {grid-row:3;min-height:0!important;height:auto!important;}
+.st-key-panel_chat > div:has(.bottom-note) {grid-row:4;min-height:0!important;}
+/* Cada mensaje toma su altura natural: los textos largos nunca se comprimen. */
+.st-key-area_mensajes {display:block!important;min-height:0!important;height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;border:0!important;padding:8px 10px!important;scrollbar-width:thin;scrollbar-color:#789cb766 transparent;overscroll-behavior:contain;}
+.st-key-area_mensajes > [data-testid="stElementContainer"],
+.st-key-area_mensajes > [data-testid="stLayoutWrapper"] {height:auto!important;max-height:none!important;min-height:min-content!important;flex:none!important;contain:none!important;overflow:visible!important;}
+.st-key-area_mensajes [data-testid="stMarkdownContainer"] {height:auto!important;overflow:visible!important;}
+.topbar {display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid #cde3f425;}
+.topbar strong {font-size:20px;color:#f3f8fc;}
+.topbar small {display:block;margin-top:4px;font-size:12px;color:#b9cede;}
+.topbar a {font-size:12px;text-decoration:none;color:#e3eff9!important;white-space:nowrap;}
+.welcome {max-width:850px;margin:clamp(18px,5vh,55px) auto 12px;text-align:center;}
+.eyebrow {font-size:11px;font-weight:700;letter-spacing:1.8px;color:#d18088;margin-bottom:20px;}
+.welcome h1 {font-size:clamp(28px,3vw,46px);line-height:1.2;font-weight:400;color:#f4f8fc;padding:0;margin:0;letter-spacing:-1px;}
+.welcome h1 b {
+    font-weight: 750;
+    color: #B9DFF8;
+}
+.welcome p {font-size:16px;color:#bad0e1;margin-top:18px;}
+.st-key-suggestions {max-width:850px;margin:20px auto 0;}
+.st-key-suggestions button {background:#9ac4e00b!important;border:1px solid #c7e3f54d!important;color:#edf5fc!important;border-radius:24px;min-height:40px;font-size:12px;box-shadow:0 5px 14px #0002;transition:transform .18s,background .18s;}
+.st-key-suggestions button:hover {transform:translateY(-2px);background:#9ac4e020!important;}
+.hint {text-align:center;color:#a9c2d5;font-size:12px;margin:20px 0 8px;}
+.thread-title {text-align:center;color:#afc9dc;font-size:11px;letter-spacing:1px;margin:8px 0 24px;}
+.fila-mensaje {max-width:900px;margin:0 auto 20px;display:flex;}
+.fila-mensaje.usuario {justify-content:flex-end;}
+.burbuja {max-width:85%;padding:15px 19px 10px;border:1px solid #c5e1f42e;box-shadow:inset 0 1px 0 #fff1,0 7px 20px #0002;}
+.usuario .burbuja {border-radius:20px 20px 5px 20px;background:#477ca266;}
+.asistente .burbuja {border-radius:20px 20px 20px 5px;background:#9ac4e014;}
+.autor {font-size:10px;font-weight:700;letter-spacing:1px;color:#df929b;margin-bottom:8px;}
+.usuario .autor {color:#bed7e9;}
+.contenido {font-size:15px;line-height:1.7;color:#edf5fb;overflow-wrap:anywhere;}
+.contenido a {color:#e8a1aa!important;text-underline-offset:4px;}
+.enlaces-respuesta {margin-top:12px;line-height:2;}
+.hora {text-align:right;font-size:10px;color:#aac3d7;margin-top:8px;}
+.stDownloadButton button {background:#8bbadc14!important;border:1px solid #b7d5ec40!important;color:#edf5fc!important;border-radius:12px;}
+/* Entrada nativa: Enter envía y Shift+Enter agrega otra línea. */
+.st-key-composer {width:100%;max-width:850px;margin:0 auto;flex-shrink:0;}
+[data-testid="stChatInput"] {background:#8bbadc16!important;border:1px solid #cde6fa66!important;border-radius:20px!important;box-shadow:inset 0 1px 0 #fff1,0 10px 26px #0003!important;overflow:hidden;}
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="textarea"] > div,
+[data-testid="stChatInput"] [data-baseweb="base-input"] {background:transparent!important;border:0!important;box-shadow:none!important;}
+[data-testid="stChatInput"] textarea {background:transparent!important;color:#f4f8fc!important;-webkit-text-fill-color:#f4f8fc!important;caret-color:#fff!important;font-size:16px!important;line-height:1.5;padding:15px 14px!important;border:0!important;box-shadow:none!important;}
+[data-testid="stChatInput"] textarea::placeholder {color:#bdd2e4!important;-webkit-text-fill-color:#bdd2e4!important;opacity:1;}
+[data-testid="stChatInputSubmitButton"] {background:#b6535c!important;color:#fff!important;border-radius:12px!important;box-shadow:0 4px 12px #0003;}
+[data-testid="stChatInputSubmitButton"] svg {fill:currentColor;color:white!important;}
+[data-testid="stChatInput"]:focus-within {border-color:#d4eaffbb!important;}
+.bottom-note {display:flex;justify-content:space-between;color:#9fbdd2;font-size:10px;max-width:850px;margin:0 auto;}
+[data-testid="stSidebarCollapsedControl"] {z-index:1000;}
+@media(max-width:700px) {
+ [data-testid="stMainBlockContainer"] {inset:10px!important;padding:0!important;}
+ .st-key-panel_chat {height:100%!important;padding:18px 12px 12px;border-radius:18px;}
+ section[data-testid="stSidebar"] {top:10px!important;margin-left:10px!important;height:calc(100dvh - 20px)!important;}
+ .topbar strong {font-size:17px;}.topbar small,.topbar a {font-size:10px;}
+ .welcome {margin-top:20px;}.welcome p {font-size:14px;}.burbuja {max-width:96%;padding:12px;}.contenido {font-size:14px;}
+}
+@media(prefers-reduced-motion:reduce) {* {scroll-behavior:auto!important;transition:none!important;}}
+@keyframes entrada-mensaje {from {opacity:0;transform:translateY(6px)} to {opacity:1;transform:translateY(0)}}
+.mensaje-nuevo {animation:entrada-mensaje .25s ease-out;}
+@media(prefers-reduced-motion:reduce) {.mensaje-nuevo {animation:none;}}
+/* Campo más corto, centrado y separado del texto */
+.st-key-compositor_bienvenida {
+    width: 100% !important;
+    max-width: 760px !important;
+    margin: 0 auto !important;
+    padding-top: 24px !important;
+    box-sizing: border-box !important;
+}
+
+.st-key-area_mensajes > div:has(> .st-key-compositor_bienvenida) {
+    width: 100% !important;
+    max-width: 760px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.hint {
+    margin-bottom: 0 !important;
+    padding-bottom: 8px;
+}
+/* Marca: conserva su posición y añade los cardenales */
+.marca-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 42px;
+    padding-bottom: 12px;
+    background:
+        linear-gradient(#B95B65, #B95B65)
+        center bottom / 42px 3px no-repeat;
+}
+
+.marca-titulo::before,
+.marca-titulo::after {
+    content: "";
+    display: block;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 42px;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cpath fill='%23B95B65' d='M8 65L22 43Q19 31 33 24L35 9L44 18L50 22L48 31Q49 45 35 51L15 67Z'/%3E%3Cpath fill='%23D97B7F' d='M24 39Q31 29 42 32Q39 43 26 47Z'/%3E%3Cpath fill='%23203A4D' d='M42 21L49 23L47 32L41 28Z'/%3E%3Cpath fill='%23D58B65' d='M49 23L59 27L48 30Z'/%3E%3Ccircle cx='46' cy='24' r='1.6' fill='%230C2132'/%3E%3Cpath d='M29 51L29 58M35 50L37 57M25 58L32 58M34 58L41 58' stroke='%238FA8BA' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.marca-titulo::after {
+    transform: scaleX(-1);
+}
+</style>''', unsafe_allow_html=True)
 
 @st.cache_resource
 def cargar_archivos(firma):
@@ -760,241 +263,6 @@ def verificar_entrenamiento():
         st.stop()
 
     return paquete
-st.markdown("""
-<style>
-/* SIDEBAR: elimina borde y línea del control de tamaño */
-section[data-testid="stSidebar"],
-section[data-testid="stSidebar"] > div {
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
-}
-
-[data-testid="stSidebarResizeHandle"],
-[data-testid="stSidebarResizeHandle"]::before,
-[data-testid="stSidebarResizeHandle"]::after {
-    background: transparent !important;
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
-}
-
-/* FORMULARIO: un único contenedor de vidrio */
-[data-testid="stForm"] {
-    background: rgba(120, 169, 205, .10) !important;
-    border: 1px solid rgba(198, 222, 241, .40) !important;
-    border-radius: 22px !important;
-    padding: 14px 18px !important;
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.09),
-        0 12px 32px rgba(0,0,0,.22) !important;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-}
-
-/* Quita el fondo blanco de TODAS las capas del textarea */
-[data-testid="stForm"] [data-testid="stTextArea"],
-[data-testid="stForm"] [data-testid="stTextArea"] > div,
-[data-testid="stForm"] [data-baseweb="textarea"],
-[data-testid="stForm"] [data-baseweb="textarea"] > div,
-[data-testid="stForm"] [data-baseweb="base-input"] {
-    background: transparent !important;
-    background-color: transparent !important;
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
-}
-
-[data-testid="stForm"] textarea {
-    background: transparent !important;
-    background-color: transparent !important;
-    color: #F2F7FC !important;
-    -webkit-text-fill-color: #F2F7FC !important;
-    caret-color: #F2F7FC !important;
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
-    padding: 12px 4px !important;
-    font-size: 16px !important;
-    line-height: 1.5 !important;
-    resize: none !important;
-}
-
-[data-testid="stForm"] textarea::placeholder {
-    color: #BDCFDF !important;
-    -webkit-text-fill-color: #BDCFDF !important;
-    opacity: 1 !important;
-}
-
-/* Oculta la indicación de teclado dentro del campo */
-[data-testid="stForm"] [data-testid="InputInstructions"] {
-    display: none !important;
-}
-
-/* BOTÓN DE ENVÍO: fondo rojo y flecha blanca */
-[data-testid="stFormSubmitButton"] button {
-    background: #B6535C !important;
-    background-color: #B6535C !important;
-    color: #FFFFFF !important;
-    border: 1px solid rgba(255,255,255,.12) !important;
-    border-radius: 13px !important;
-    min-height: 44px !important;
-    box-shadow: 0 5px 14px rgba(0,0,0,.22) !important;
-    transition: background .18s ease, transform .18s ease;
-}
-
-[data-testid="stFormSubmitButton"] button *,
-[data-testid="stFormSubmitButton"] button p {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    font-size: 24px !important;
-}
-
-[data-testid="stFormSubmitButton"] button:hover {
-    background: #C56870 !important;
-    background-color: #C56870 !important;
-    transform: translateY(-2px);
-}
-
-[data-testid="stForm"]:focus-within {
-    border-color: rgba(216,235,250,.75) !important;
-}
-</style>
-""", unsafe_allow_html=True)
-st.markdown("""
-<style>
-/* Menú lateral como panel independiente */
-section[data-testid="stSidebar"] {
-    background: linear-gradient(
-        165deg,
-        #183D56 0%,
-        #102D44 55%,
-        #0B2338 100%
-    ) !important;
-
-    margin: 16px 0 16px 14px !important;
-    height: calc(100dvh - 32px) !important;
-
-    border: none !important;
-    border-radius: 24px !important;
-
-    box-shadow:
-        12px 12px 32px rgba(0, 0, 0, .35),
-        inset 0 1px 0 rgba(204, 229, 248, .13),
-        inset -1px 0 0 rgba(204, 229, 248, .08) !important;
-
-    overflow: hidden;
-}
-
-section[data-testid="stSidebar"] > div {
-    background: transparent !important;
-}
-
-/* Marca centrada con más separación */
-.marca {
-    text-align: center;
-    padding: 20px 0 28px !important;
-}
-
-.marca-titulo {
-    text-shadow: 0 4px 15px rgba(0, 0, 0, .20);
-}
-
-.marca-subtitulo {
-    color: #BCD2E4 !important;
-}
-
-/* Botón principal con mayor presencia */
-.st-key-nueva_conversacion button {
-    background: rgba(151, 193, 225, .12) !important;
-    border: 1px solid rgba(194, 222, 243, .38) !important;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .07),
-        0 6px 16px rgba(0, 0, 0, .15) !important;
-}
-
-.st-key-nueva_conversacion button:hover {
-    background: rgba(151, 193, 225, .22) !important;
-}
-
-/* Historial destacado sobre el nuevo fondo */
-div[class*="st-key-tarjeta_historial_"] {
-    background: rgba(4, 19, 33, .22) !important;
-    border: 1px solid rgba(178, 211, 237, .18) !important;
-    box-shadow: 0 5px 14px rgba(0, 0, 0, .12) !important;
-}
-
-div[class*="st-key-tarjeta_historial_"]:hover {
-    background: rgba(107, 163, 205, .18) !important;
-    border-color: rgba(193, 223, 246, .40) !important;
-}
-
-div[class*="st-key-tarjeta_historial_activa_"] {
-    background: rgba(101, 163, 211, .26) !important;
-    border-left: 3px solid #C56B75 !important;
-}
-
-/* Sin el antiguo separador blanco */
-[data-testid="stSidebarResizeHandle"],
-[data-testid="stSidebarResizeHandle"]::before,
-[data-testid="stSidebarResizeHandle"]::after {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-
-@media (max-width: 700px) {
-    section[data-testid="stSidebar"] {
-        margin: 0 !important;
-        height: 100dvh !important;
-        border-radius: 0 22px 22px 0 !important;
-    }
-}
-</style>
-""", unsafe_allow_html=True)
-st.markdown("""
-<style>
-/* Ambos paneles comienzan a la misma altura */
-[data-testid="stMainBlockContainer"] {
-    padding-top: 16px !important;
-    padding-bottom: 16px !important;
-}
-
-.st-key-panel_chat {
-    margin-top: 0 !important;
-    min-height: calc(100dvh - 32px) !important;
-    box-sizing: border-box !important;
-    border-radius: 24px !important;
-}
-
-section[data-testid="stSidebar"] {
-    margin-top: 16px !important;
-    margin-bottom: 16px !important;
-    height: calc(100dvh - 32px) !important;
-    box-sizing: border-box !important;
-    border-radius: 24px !important;
-}
-
-/* Quita el espacio automático encima del contenido lateral */
-[data-testid="stSidebarContent"],
-[data-testid="stSidebarUserContent"] {
-    padding-top: 16px !important;
-}
-
-/* En pantallas pequeñas el menú mantiene su comportamiento desplegable */
-@media (max-width: 700px) {
-    section[data-testid="stSidebar"] {
-        margin: 0 !important;
-        height: 100dvh !important;
-        border-radius: 0 22px 22px 0 !important;
-    }
-
-    .st-key-panel_chat {
-        min-height: calc(100dvh - 32px) !important;
-    }
-}
-</style>
-""", unsafe_allow_html=True)
 paquete = verificar_entrenamiento()
 modelo = paquete["modelo"]
 vectorizador = paquete["vectorizador"]
@@ -1213,6 +481,7 @@ with st.sidebar:
             if st.button(
                 etiqueta,
                 key=f"historial_{identificador}",
+                icon=":material/chat_bubble_outline:",
                 use_container_width=True,
             ):
                 try:
@@ -1234,39 +503,16 @@ with st.sidebar:
             key="borrar_conversacion",
             use_container_width=True,
         ):
-            st.session_state.confirmar_borrado = (
-                st.session_state.conversacion_id
-            )
-
-        pendiente = st.session_state.get("confirmar_borrado")
-
-        if pendiente == st.session_state.conversacion_id:
-            st.caption("¿Quieres eliminar esta conversación del historial?")
-
-            confirmar, cancelar = st.columns(2)
-
-            with confirmar:
-                if st.button(
-                    "Eliminar",
-                    key="confirmar_eliminar",
-                    use_container_width=True,
-                ):
-                    try:
-                        eliminar_conversacion(pendiente)
-                        nueva_conversacion()
-                        st.session_state.pop("confirmar_borrado", None)
-                        st.rerun()
-                    except (sqlite3.Error, OSError):
-                        st.error("No se pudo eliminar la conversación.")
-
-            with cancelar:
-                if st.button(
-                    "Cancelar",
-                    key="cancelar_eliminar",
-                    use_container_width=True,
-                ):
-                    st.session_state.pop("confirmar_borrado", None)
-                    st.rerun()
+            try:
+                eliminar_conversacion(
+                    st.session_state.conversacion_id
+                )
+            except (sqlite3.Error, OSError):
+                st.error("No se pudo borrar la conversación.")
+            else:
+                nueva_conversacion()
+                st.session_state.pop("confirmar_borrado", None)
+                st.rerun()
 
 # ─────────────────────────────────────────────
 # Mensajes y documentos
@@ -1381,150 +627,55 @@ def procesar_pregunta(pregunta):
     st.rerun()
 
 def campo_pregunta(ubicacion, bienvenida=False):
-    with st.form(
-    key=f"formulario_{ubicacion}",
-    clear_on_submit=True,
-    border=True,
-):
-        texto = st.text_area(
-            "Tu pregunta",
-            placeholder=(
-                "¿Qué te gustaría saber?"
-                if bienvenida
-                else "Escribe tu pregunta…"
-            ),
-            label_visibility="collapsed",
-            height=90 if bienvenida else 75,
-            key=f"texto_{ubicacion}",
-        )
+    # La entrada nativa envía con Enter; Shift+Enter añade una línea.
+    return st.chat_input(
+        "¿Qué te gustaría saber?" if bienvenida else "Escribe tu pregunta…",
+        key=f"pregunta_{ubicacion}",
+    )
 
-        etiqueta, boton = st.columns([12, 1])
-
-        with etiqueta:
-            st.markdown(
-                '<div class="compositor-etiqueta">'
-                'Asistente universitario'
-                '</div>',
-                unsafe_allow_html=True,
-            )
-
-        with boton:
-            enviado = st.form_submit_button(
-                "↑",
-                use_container_width=True,
-            )
-
-    if enviado and texto.strip():
-        return texto.strip()
-
-    return None
 # ─────────────────────────────────────────────
 # Área principal
 # ─────────────────────────────────────────────
 
-with st.container(key="panel_chat"):
-    st.markdown("""
-<div class="encabezado">
-    <div>
-        <div class="encabezado-titulo">Asistente UPQ</div>
-        <div class="encabezado-subtitulo">
-            Formando talento automotriz
-        </div>
-    </div>
-    <a class="enlace-oficial"
-       href="https://www.upq.mx/#/"
-       target="_blank"
-       rel="noopener noreferrer">
-        Página oficial ↗
-    </a>
-</div>
-""", unsafe_allow_html=True)
-
-    if st.session_state.get("error_guardado"):
-        st.warning(st.session_state.pop("error_guardado"))
-
-    hay_conversacion = any(
-        mensaje.get("role") == "user"
-        for mensaje in st.session_state.mensajes
-    )
-
-    pregunta = None
-
-    if not hay_conversacion:
-        st.markdown("""
-<div class="bienvenida">
-    <div class="bienvenida-etiqueta">
-        INFORMACIÓN UNIVERSITARIA
-    </div>
-    <h1>
-        Tu próxima pregunta,<br>
-        <strong>un paso más cerca.</strong>
-    </h1>
-    <p>Resuelve tus dudas sobre la UPQ.</p>
-</div>
-""", unsafe_allow_html=True)
-
-        with st.container(key="compositor_inicio"):
-            pregunta = campo_pregunta(
-                "inicio",
-                bienvenida=True,
-            )
-
-        st.markdown(
-            '<div class="sugerencias-titulo">'
-            'Puedes empezar con una pregunta'
-            '</div>',
-            unsafe_allow_html=True,
-        )
-
-        with st.container(key="sugerencias"):
-            columnas = st.columns(3)
-
-            sugerencias = [
-                "¿Qué carreras ofrecen?",
-                "¿Cómo consulto mi beca?",
-                "¿Qué talleres hay?",
-            ]
-
-            for numero, (columna, texto) in enumerate(
-                zip(columnas, sugerencias)
-            ):
-                with columna:
-                    if st.button(
-                        texto,
-                        key=f"sugerencia_{numero}",
-                        use_container_width=True,
-                    ):
-                        pregunta = texto
-
-        st.markdown("""
-<div class="nota-inicio">
-    También puedes retomar una conversación del historial.
-</div>
-""", unsafe_allow_html=True)
-
-    else:
-        st.markdown(
-            '<div class="titulo-conversacion">'
-            'CONVERSACIÓN ACTUAL'
-            '</div>',
-            unsafe_allow_html=True,
-        )
-
-        with st.container(height=480, border=False):
+hay_chat = any(m['role'] == 'user' for m in st.session_state.mensajes)
+pregunta = None
+with st.container(key='panel_chat', height=800, border=False):
+    if st.session_state.get('error_guardado'):
+        st.warning(st.session_state.pop('error_guardado'))
+    st.markdown('''<div class="topbar"><div><strong>Asistente UPQ</strong><small>Formando talento automotriz</small></div><a href="https://www.upq.mx/#/" target="_blank" rel="noopener noreferrer">Página oficial ↗</a></div>''', unsafe_allow_html=True)
+    with st.container(height=400, border=False, key='area_mensajes', autoscroll=True):
+        if hay_chat:
+            st.markdown('<div class="thread-title">CONVERSACIÓN ACTUAL</div>', unsafe_allow_html=True)
             for indice, mensaje in enumerate(st.session_state.mensajes):
                 mostrar_mensaje(mensaje, indice)
+        else:
+            st.markdown('''<div class="welcome"><div class="eyebrow">INFORMACIÓN UNIVERSITARIA</div><h1>Tu próxima pregunta,<br><b>un paso más cerca.</b></h1><p>Resuelve tus dudas sobre la UPQ.</p></div>''', unsafe_allow_html=True)
+            with st.container(key='suggestions'):
+                columnas = st.columns(3)
+                for i, texto in enumerate(['¿Qué carreras ofrecen?', '¿Cómo consulto mi beca?', '¿Qué talleres hay?']):
+                    if columnas[i].button(
+                            texto,
+                            key=f"suggestion_{i}",
+                            icon=[
+                                ":material/menu_book:",
+                                ":material/workspace_premium:",
+                                ":material/directions_run:",
+                            ][i],
+                            use_container_width=True,
+                    ):
+                        pregunta = texto
+            st.markdown('<div class="hint">También puedes retomar una conversación del historial.</div>', unsafe_allow_html=True)
+            with st.container(key="compositor_bienvenida"):
+                entrada = campo_pregunta("inicio", bienvenida=True)
+                if entrada:
+                    pregunta = entrada
+        if hay_chat:
+            with st.container(key="composer"):
+                entrada = campo_pregunta("principal")
+            if entrada:
+                pregunta = entrada
+    st.markdown('<div class="bottom-note"><span>Proyecto estudiantil</span><span>Enter para enviar · Shift + Enter para otra línea</span></div>', unsafe_allow_html=True)
 
-        with st.container(key="compositor_chat"):
-            pregunta = campo_pregunta("chat")
-
-    st.markdown("""
-<div class="pie">
-    <span>Proyecto estudiantil</span>
-    <span>Información UPQ</span>
-</div>
-""", unsafe_allow_html=True)
-
-    if pregunta and pregunta.strip():
-        with st.spinner("Preparando tu respuesta…"):
-            procesar_pregunta(pregunta.strip())
+if pregunta and pregunta.strip():
+    with st.spinner("Preparando tu respuesta…"):
+        procesar_pregunta(pregunta.strip())
